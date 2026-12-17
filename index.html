@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oncotreatment Education</title>
+<meta name="claude:search" content="Oncotreatment Education: interactive teaching games on cancer treatment in three modules: radiation therapy, chemotherapy drug classes and how to read the NCCN Guidelines. Players fire beams at tumours, sort chemotherapy drugs by class and cell-cycle phase, identify drug toxicities, and grade guideline recommendations by evidence category and preference. Retro arcade look in Cherenkov blue and hazard yellow, like an educational game or trivia arcade.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: Cherenkov-blue cabinet, hazard-yellow accent, coral for organs at risk / errors, mint for correct. Fixed palette in both themes. */
+:root{color-scheme:dark;--bg:#1537c0;--deep:#0a1d6e;--screen:#06124a;--ink:#ffffff;--soft:#c9d6ff;--acc:#ffd400;--oar:#ff6b5b;--ok:#5ef0a8;--line:rgba(255,255,255,.18)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--deep);padding:8px 14px}
+button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.on{background:var(--acc);color:#0a1d6e;border-color:var(--acc);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:28px 8px}
+.top h1{font-size:clamp(22px,3.8vw,40px);margin:0 0 6px;color:var(--acc);text-shadow:4px 4px 0 var(--deep)}
+.top p{margin:0 0 16px;color:var(--soft)}
+.mods{display:flex;flex-wrap:wrap;gap:10px}
+.mods a{font-family:"Press Start 2P";font-size:12px;text-decoration:none;color:var(--ink);background:var(--deep);border:3px solid transparent;border-radius:12px;padding:14px 16px}
+.mods a[aria-current=true]{background:var(--acc);color:#0a1d6e}
+.mods a:hover{border-color:var(--acc)}
+</style>
+<header class="wrap top">
+  <h1>Oncotreatment Education</h1>
+  <p>Short games for learning how cancer is treated. Pick a module, read the primer, then play.</p>
+  <nav class="mods" aria-label="Modules">
+    <a href="#radiation" data-m="radiation">1 · Radiation therapy</a>
+    <a href="#chemotherapy" data-m="chemotherapy">2 · Chemotherapy</a>
+    <a href="#nccn" data-m="nccn">3 · NCCN Guidelines</a>
+  </nav>
+</header>
+
+<style>
+.module{display:none}.module.show{display:block}
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:24px}
+.intro h2{font-size:clamp(16px,2.4vw,24px);color:var(--acc);margin:0 0 14px}
+.intro p{max-width:62ch;margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.facts div{background:var(--deep);border-radius:12px;padding:12px}
+.facts b{display:block;font-size:22px;color:var(--acc);line-height:1.15}
+.facts span{font-size:13px;color:var(--soft)}
+.pic{width:100%;height:auto;max-height:380px}
+.pic text{font-family:Rubik,system-ui,sans-serif}
+#arm{transform-origin:200px 214px;animation:swing 7s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-55deg)}to{transform:rotate(55deg)}}
+#beam{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.cabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:18px}
+.cabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;background:var(--deep);border:3px solid transparent;text-decoration:none;color:var(--ink)}
+.cab:hover{border-color:var(--soft)}
+.cab[aria-current=true]{border-color:var(--acc);background:var(--screen)}
+.cab .px{font-size:11px;color:var(--acc)}
+.cab span{font-size:14px;color:var(--soft)}
+.cab em{font-style:normal;font-size:13px;color:var(--ok)}
+@media(max-width:820px){.intro{grid-template-columns:1fr}.pic{max-height:280px}.cabs,.cabs.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+
+.game{display:none;background:var(--screen);border-radius:20px;padding:22px;border:4px solid var(--deep);box-shadow:0 0 0 4px var(--acc) inset;margin-bottom:8px}
+.game.show{display:block}
+.game h3{font-size:clamp(15px,2.2vw,20px);color:var(--acc);margin:0 0 6px}
+.game .how{color:var(--soft);margin:0 0 16px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--soft);margin:12px 0 6px}
+.hud{display:flex;flex-wrap:wrap;gap:18px;font-family:"Press Start 2P";font-size:11px;color:var(--soft);margin-bottom:14px}
+.hud b{color:var(--acc)}
+.note{background:var(--deep);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;margin-top:14px}
+.tiny{font-size:13px;color:var(--soft)}
+.card{font-size:clamp(18px,2.4vw,24px);font-weight:700;background:var(--deep);padding:18px 20px;border-radius:14px;margin-bottom:12px}
+.card small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:6px}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.choices button,.opts button{text-align:left}
+.opts{display:grid;gap:8px}
+.right{background:#0d3b3a!important;border-color:var(--ok)!important;color:var(--ok)}
+.wrong{background:#4a1530!important;border-color:var(--oar)!important}
+.tbar{height:10px;background:var(--deep);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.tbar i{display:block;height:100%;background:var(--acc);transition:width .25s linear}
+.qq{font-size:19px;font-weight:700;margin:6px 0 12px}
+</style>
+
+<!-- =================== MODULE 1: RADIATION =================== -->
+<section class="module" id="radiation">
+<div class="wrap intro">
+  <div>
+    <h2>Radiation therapy</h2>
+    <p><strong>Radiation therapy</strong> uses ionising radiation, mostly high-energy X-rays, electrons or protons, to kill cancer cells by damaging their DNA. Most of the lethal damage is double-strand breaks, made directly or through free radicals formed from water. The craft lies in putting a high dose into the tumour while keeping the dose to nearby normal organs low.</p>
+    <p>It can be given from outside the body (external beam), from sources placed inside or next to the tumour (brachytherapy), or as a radioactive drug (radiopharmaceutical therapy). Intent can be curative, adjuvant, neoadjuvant or palliative.</p>
+    <div class="facts">
+      <div><b>~50%</b><span>of people with cancer get radiotherapy at some point</span></div>
+      <div><b>1 Gy</b><span>= 1 joule absorbed per kg of tissue</span></div>
+      <div><b>1.8–2 Gy</b><span>typical daily fraction, 5 days a week</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 400 330" role="img" aria-label="A linear accelerator gantry rotating around a patient on the treatment couch, beam aimed at the tumour at the isocentre">
+    <rect x="0" y="300" width="400" height="30" fill="#0a1d6e"/>
+    <rect x="300" y="60" width="80" height="240" rx="14" fill="#e9eefc"/>
+    <rect x="312" y="74" width="56" height="10" rx="4" fill="#ffd400"/>
+    <g id="arm">
+      <rect x="166" y="20" width="68" height="70" rx="10" fill="#f4f6ff"/>
+      <rect x="178" y="88" width="44" height="14" rx="3" fill="#9fb0e8"/>
+      <polygon id="beam" points="186,102 214,102 236,214 164,214" fill="#ffd400" opacity=".75"/>
+      <text x="200" y="12" text-anchor="middle" fill="#fff" font-size="11">Linac head</text>
+    </g>
+    <rect x="60" y="236" width="300" height="12" rx="4" fill="#c9d6ff"/>
+    <rect x="190" y="248" width="20" height="52" fill="#9fb0e8"/>
+    <ellipse cx="190" cy="222" rx="120" ry="16" fill="#ffc9a8"/>
+    <circle cx="82" cy="216" r="16" fill="#ffc9a8"/>
+    <circle cx="200" cy="214" r="9" fill="#ff6b5b" stroke="#fff" stroke-width="2"/>
+    <line x1="200" y1="214" x2="132" y2="276" stroke="#fff" stroke-width="1"/>
+    <text x="128" y="290" text-anchor="end" fill="#fff" font-size="11">Tumour at isocentre</text>
+    <text x="340" y="318" text-anchor="middle" fill="#c9d6ff" font-size="11">Gantry</text>
+    <text x="110" y="262" fill="#0a1d6e" font-size="11">Couch</text>
+  </svg>
+</div>
+<nav class="wrap cabs" aria-label="Radiation therapy games">
+  <a class="cab" href="#beam-lab" data-v="beam-lab"><b class="px">Beam lab</b><span>Pick a beam, hit the tumour, spare the organ behind it</span><em data-hs="beam-lab"></em></a>
+  <a class="cab" href="#modality-match" data-v="modality-match"><b class="px">Modality match</b><span>Pair each technique with the case it suits</span><em data-hs="modality-match"></em></a>
+  <a class="cab" href="#fraction-frenzy" data-v="fraction-frenzy"><b class="px">Fraction frenzy</b><span>Which schedule hits harder? Think in BED</span><em data-hs="fraction-frenzy"></em></a>
+  <a class="cab" href="#quickfire" data-v="quickfire"><b class="px">Quickfire</b><span>Ten timed questions on the basics</span><em data-hs="quickfire"></em></a>
+</nav>
+<div class="wrap">
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+#dose{width:100%;height:340px;display:block;background:#040c33;border-radius:12px}
+.ctrl{display:flex;flex-direction:column;gap:2px}
+.ctrl input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.ctrl label.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.ctrl input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+#fire{background:var(--oar);border-color:var(--oar);color:#fff;font-family:"Press Start 2P";font-size:13px;margin-top:14px;width:100%}
+.mets{display:grid;gap:8px;margin-top:12px}
+.met{font-size:14px}
+.met .bar{height:10px;background:#0f2475;border-radius:5px;position:relative;margin-top:3px}
+.met .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ok)}
+.met .bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+#score{font-family:"Press Start 2P";font-size:20px;color:var(--acc)}
+.stars{color:var(--acc);letter-spacing:4px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="game" id="beam-lab">
+  <h3>Beam lab</h3>
+  <p class="how">Each level shows a tumour (yellow) at some depth and an organ at risk (coral). Choose a beam and fire. The plan is scaled so the coldest point in the tumour gets 100% of the prescription; you score for low dose to the organ at risk, few hot spots and little dose to the rest of the body.</p>
+  <div class="row" id="levels"></div>
+  <div class="lab" style="margin-top:14px">
+    <div>
+      <canvas id="dose" aria-label="Depth-dose plot"></canvas>
+      <p class="tiny">Depth in tissue (cm) runs left to right from the skin; dose is % of prescription. Curves are simplified teaching models of a single beam in water, not planning data.</p>
+    </div>
+    <div class="ctrl">
+      <div class="lbl">Particle</div>
+      <div class="row" id="ptype"></div>
+      <div id="pp"></div>
+      <button id="fire">Fire beam</button>
+      <div class="mets" id="mets"></div>
+    </div>
+  </div>
+  <div class="note" id="lesson">Pick a particle and fire to see where the dose goes.</div>
+</section>
+
+<style>
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.mm .col{display:grid;gap:8px;align-content:start}
+.tile{text-align:left;background:var(--deep);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.tile.mod{font-weight:700}
+.tile.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tile.done{background:#0d3b3a;border-color:var(--ok);color:var(--ok);cursor:default}
+.tile.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#mmlog{margin-top:14px;display:grid;gap:6px}
+#mmlog div{font-size:14px;color:var(--soft)}
+#mmlog b{color:var(--ink)}
+@media(max-width:600px){.mm{grid-template-columns:1fr 1.4fr;gap:8px}.tile{font-size:13px;padding:8px}}
+</style>
+<section class="game" id="modality-match">
+  <h3>Modality match</h3>
+  <p class="how">Tap a modality, then the case or description it fits. Correct pairs score 100 plus a speed bonus; misses cost 25.</p>
+  <div class="hud"><span>Score <b id="mmS">0</b></span><span>Time <b id="mmT">0</b>s</span><span>Pairs left <b id="mmL">6</b></span></div>
+  <div class="mm"><div class="col" id="mmA"></div><div class="col" id="mmB"></div></div>
+  <div id="mmlog"></div>
+  <div class="row" style="margin-top:14px"><button id="mmNew">New round</button></div>
+</section>
+
+<style>
+.ff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.sch{background:var(--deep);border:3px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+.sch b{display:block;font-family:"Press Start 2P";font-size:15px;color:var(--acc);margin-bottom:8px}
+.sch.ok{border-color:var(--ok)}.sch.no{border-color:var(--oar)}
+.sch .out{margin-top:10px;font-size:14px;color:var(--soft)}
+#ffQ{font-size:18px;font-weight:700}
+.formula{font-family:"Press Start 2P";font-size:11px;color:var(--soft);line-height:2}
+@media(max-width:600px){.ff{grid-template-columns:1fr}}
+</style>
+<section class="game" id="fraction-frenzy">
+  <h3>Fraction frenzy</h3>
+  <p class="how">Ten rounds. Pick the schedule that wins on the question asked, using the linear-quadratic model. Tumours and early-reacting tissues behave as if α/β ≈ 10 Gy; late-reacting tissues such as spinal cord and connective tissue as if α/β ≈ 3 Gy. Big doses per fraction hurt late tissues disproportionately.</p>
+  <p class="formula">BED = n·d·(1 + d / (α/β))<br>EQD2 = BED / (1 + 2 / (α/β))</p>
+  <div class="hud"><span>Round <b id="ffR">1</b>/10</span><span>Score <b id="ffS">0</b></span><span>Streak <b id="ffK">0</b></span></div>
+  <div id="ffQ"></div>
+  <div class="ff" id="ffC"></div>
+  <div class="note" id="ffN" hidden></div>
+  <div class="row" style="margin-top:12px"><button id="ffNext" hidden>Next round</button></div>
+</section>
+
+<section class="game" id="quickfire" data-mcq>
+  <h3>Quickfire</h3>
+  <p class="how">Ten questions, 15 seconds each. Faster answers score more.</p>
+</section>
+</div>
+</section>
+
+<!-- =================== MODULE 2: CHEMOTHERAPY =================== -->
+<section class="module" id="chemotherapy">
+<div class="wrap intro">
+  <div>
+    <h2>Chemotherapy</h2>
+    <p><strong>Cytotoxic chemotherapy</strong> kills cells that are dividing, which is why it hits tumours and also the body's fast-renewing tissues: bone marrow, gut lining and hair follicles. Drugs are grouped by how they damage the cell. Some act in one phase of the cell cycle; others damage DNA in any phase.</p>
+    <p>Drugs are combined so that their mechanisms differ and their toxicities overlap as little as possible. Chemotherapy can be given before surgery (neoadjuvant), after it (adjuvant), alongside radiation (concurrent chemoradiation, often as a radiosensitiser), or to control advanced disease (palliative).</p>
+    <div class="facts">
+      <div><b>mg/m²</b><span>most doses are scaled to body surface area</span></div>
+      <div><b>AUC</b><span>carboplatin is dosed to a target exposure from kidney function (Calvert formula)</span></div>
+      <div><b>7–14 days</b><span>usual blood-count low point (nadir) after a dose</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="Cell cycle wheel showing where chemotherapy classes act: antimetabolites and topoisomerase inhibitors in S phase, bleomycin in G2, taxanes and vinca alkaloids in M phase, and alkylators, platinums and anthracyclines in any phase">
+    <g transform="rotate(-90 260 170)" fill="none" stroke-width="45">
+      <circle cx="260" cy="170" r="97" stroke="#2f58e0" stroke-dasharray="251.9 700"/>
+      <circle cx="260" cy="170" r="97" stroke="#ffd400" stroke-dasharray="184.2 700" transform="rotate(150 260 170)"/>
+      <circle cx="260" cy="170" r="97" stroke="#ff6b5b" stroke-dasharray="82.6 700" transform="rotate(260 260 170)"/>
+      <circle cx="260" cy="170" r="97" stroke="#5ef0a8" stroke-dasharray="82.6 700" transform="rotate(310 260 170)"/>
+    </g>
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <text x="354" y="149" fill="#fff">G1</text><text x="219" y="263" fill="#0a1d6e">S</text>
+      <text x="166" y="150" fill="#0a1d6e">G2</text><text x="219" y="88" fill="#0a1d6e">M</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#fff">
+      <text x="260" y="148" font-weight="700" fill="#ffd400">Any phase</text>
+      <text x="260" y="166">Alkylators</text><text x="260" y="182">Platinums</text><text x="260" y="198">Anthracyclines</text>
+    </g>
+    <g stroke="#fff" stroke-width="1"><line x1="150" y1="40" x2="208" y2="70"/><line x1="112" y1="146" x2="140" y2="146"/><line x1="150" y1="290" x2="200" y2="262"/><line x1="380" y1="146" x2="398" y2="146"/></g>
+    <g font-size="12" fill="#fff">
+      <text x="4" y="30" font-weight="700">M (mitosis)</text><text x="4" y="46">Taxanes,</text><text x="4" y="61">vinca alkaloids</text>
+      <text x="4" y="142" font-weight="700">G2</text><text x="4" y="158">Bleomycin</text>
+      <text x="4" y="292" font-weight="700">S (DNA synthesis)</text><text x="4" y="308">Antimetabolites,</text><text x="4" y="323">topoisomerase inhibitors</text>
+      <text x="402" y="142" font-weight="700">G1</text><text x="402" y="158">Few classic</text><text x="402" y="173">cytotoxics</text>
+    </g>
+  </svg>
+</div>
+<nav class="wrap cabs three" aria-label="Chemotherapy games">
+  <a class="cab" href="#class-sort" data-v="class-sort"><b class="px">Class sorter</b><span>Name the drug's class, learn its signature</span><em data-hs="class-sort"></em></a>
+  <a class="cab" href="#tox-detective" data-v="tox-detective"><b class="px">Toxicity detective</b><span>Find the drug behind the side effect</span><em data-hs="tox-detective"></em></a>
+  <a class="cab" href="#cell-cycle" data-v="cell-cycle"><b class="px">Cell-cycle target</b><span>Which phase does the drug hit?</span><em data-hs="cell-cycle"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="class-sort" data-bucket>
+  <h3>Class sorter</h3>
+  <p class="how">Ten drugs. Pick each one's class; a streak multiplies your points. Every answer explains the mechanism and the toxicity to remember.</p>
+</section>
+<section class="game" id="tox-detective" data-mcq>
+  <h3>Toxicity detective</h3>
+  <p class="how">A patient on chemotherapy develops a problem. Which drug is the most likely cause? Ten cases, 20 seconds each.</p>
+</section>
+<style>
+.cc{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+#ring circle{transition:stroke-opacity .2s}
+#ring .dim{stroke-opacity:.18}
+@media(max-width:700px){.cc{grid-template-columns:1fr}#ring{max-width:240px;margin:0 auto}}
+</style>
+<section class="game" id="cell-cycle" data-bucket>
+  <h3>Cell-cycle target</h3>
+  <p class="how">Where in the cell cycle is each drug most active? Choose "Any phase" for cell-cycle non-specific drugs. Phase-specific drugs tend to work best as prolonged or repeated exposures; non-specific drugs show a steeper dose–response.</p>
+</section>
+</div>
+</section>
+
+<!-- =================== MODULE 3: NCCN =================== -->
+<section class="module" id="nccn">
+<div class="wrap intro">
+  <div>
+    <h2>NCCN Guidelines</h2>
+    <p>The <strong>NCCN Clinical Practice Guidelines in Oncology</strong> come from the National Comprehensive Cancer Network, a not-for-profit alliance of 33 US cancer centres. Multidisciplinary panels drawn from those centres write them, covering more than 60 tumour types and related topics, and update them continuously as evidence changes.</p>
+    <p>Each guideline is mostly a set of decision-tree pages: workup, staging, primary treatment, adjuvant therapy, surveillance and recurrence. Footnotes carry conditions that are part of the recommendation. A Discussion section gives the evidence and references. Every recommendation carries a category of evidence and consensus, and treatment options also carry a category of preference.</p>
+    <div class="facts">
+      <div><b>2A</b><span>is the default: every recommendation is 2A unless marked otherwise</span></div>
+      <div><b>≥85%</b><span>panel vote needed for "uniform consensus" (categories 1 and 2A)</span></div>
+      <div><b>Version 3.2026</b><span>means the third update issued in 2026</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="Generic layout of a guideline algorithm: workup leads to clinical stage, which branches to primary treatments, then adjuvant treatment marked category 1 preferred with a footnote, then surveillance and recurrence, with clinical trial participation available at any step">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9d6ff"/></marker></defs>
+    <g stroke="#c9d6ff" stroke-width="2" fill="none" marker-end="url(#ah)">
+      <path d="M150 52H182"/><path d="M322 44L360 28"/><path d="M322 60L360 102"/>
+      <path d="M430 50V64"/><path d="M430 126V174"/><path d="M360 196H324"/><path d="M184 196H152"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <rect x="10" y="30" width="140" height="44" rx="8" fill="#f4f6ff"/><text x="80" y="57" fill="#0a1d6e">Workup</text>
+      <rect x="184" y="30" width="138" height="44" rx="8" fill="#f4f6ff"/><text x="253" y="57" fill="#0a1d6e">Clinical stage</text>
+      <rect x="362" y="6" width="150" height="44" rx="8" fill="#f4f6ff"/><text x="437" y="26" fill="#0a1d6e">Stage I–II</text><text x="437" y="42" fill="#0a1d6e">Surgery</text>
+      <rect x="362" y="82" width="150" height="44" rx="8" fill="#f4f6ff"/><text x="437" y="102" fill="#0a1d6e">Stage III</text><text x="437" y="118" fill="#0a1d6e">Chemoradiation</text>
+      <rect x="362" y="176" width="150" height="44" rx="8" fill="#ffd400"/><text x="437" y="203" fill="#0a1d6e" font-weight="700">Adjuvant therapy ᵃ</text>
+      <rect x="186" y="176" width="138" height="44" rx="8" fill="#f4f6ff"/><text x="255" y="203" fill="#0a1d6e">Surveillance</text>
+      <rect x="10" y="176" width="140" height="44" rx="8" fill="#f4f6ff"/><text x="80" y="203" fill="#0a1d6e">Recurrence</text>
+    </g>
+    <text x="437" y="240" text-anchor="middle" font-size="12" fill="#ffd400">category 1, preferred</text>
+    <rect x="10" y="250" width="196" height="34" rx="17" fill="none" stroke="#5ef0a8" stroke-width="2"/>
+    <text x="108" y="272" text-anchor="middle" font-size="12" fill="#5ef0a8">Clinical trial: any step</text>
+    <text x="10" y="310" font-size="12" fill="#c9d6ff">ᵃ Footnote: conditions that are part of the recommendation</text>
+    <text x="10" y="330" font-size="11" fill="#c9d6ff">Generic layout for teaching, not real guideline content</text>
+  </svg>
+</div>
+<nav class="wrap cabs three" aria-label="NCCN Guidelines games">
+  <a class="cab" href="#nccn-categories" data-v="nccn-categories"><b class="px">Category call</b><span>Grade the evidence and the panel vote</span><em data-hs="nccn-categories"></em></a>
+  <a class="cab" href="#nccn-preference" data-v="nccn-preference"><b class="px">Preference tiers</b><span>Preferred, other recommended, or certain circumstances?</span><em data-hs="nccn-preference"></em></a>
+  <a class="cab" href="#nccn-navigator" data-v="nccn-navigator"><b class="px">Guideline navigator</b><span>How the guidelines are built and used</span><em data-hs="nccn-navigator"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="nccn-categories" data-bucket>
+  <h3>Category call</h3>
+  <p class="how">Each scenario describes the evidence behind an invented recommendation and how the panel voted. Assign the NCCN category of evidence and consensus.</p>
+  <p class="tiny">1: high-level evidence, uniform consensus (≥85%) · 2A: lower-level evidence, uniform consensus (≥85%) · 2B: lower-level evidence, consensus (50% to under 85%) · 3: any level of evidence, major disagreement</p>
+</section>
+<section class="game" id="nccn-preference" data-bucket>
+  <h3>Preference tiers</h3>
+  <p class="how">NCCN sorts treatment options into three tiers. Read each invented option and place it.</p>
+  <p class="tiny">Preferred: superior efficacy, safety and evidence, and affordability where relevant · Other recommended: may be somewhat less effective, more toxic, based on less mature data, or much less affordable for similar outcomes · Useful in certain circumstances: for selected patient groups defined in the recommendation</p>
+</section>
+<section class="game" id="nccn-navigator" data-mcq>
+  <h3>Guideline navigator</h3>
+  <p class="how">Ten questions on how the guidelines are structured, produced and used. 20 seconds each.</p>
+</section>
+</div>
+</section>
+
+<style>
+.soon{padding:30px 20px 6px}
+.soon h2{font-size:13px;color:var(--acc)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.slots div{border:2px dashed var(--line);border-radius:14px;padding:14px;color:var(--soft)}
+.slots b{display:block;color:var(--ink)}
+footer{padding:22px 20px 40px;color:var(--soft);font-size:13px}
+footer a{color:var(--ink)}
+@media(max-width:820px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap soon">
+  <h2>Next modules</h2>
+  <div class="slots">
+    <div><b>Targeted therapy</b>Biomarkers and pathways</div>
+    <div><b>Immunotherapy</b>Checkpoints and immune-related adverse events</div>
+    <div><b>Staging</b>TNM practice cases</div>
+    <div><b>Oncologic emergencies</b>Triage under time pressure</div>
+  </div>
+</section>
+<footer class="wrap">
+  <p>For education only. Dose curves, radiobiology and drug facts are simplified and are not for treatment planning or clinical decisions. NCCN scenarios in the games are invented for practice. This resource is not affiliated with or endorsed by the National Comprehensive Cancer Network; NCCN and NCCN Guidelines are trademarks of NCCN. Always check the current guidelines at <a href="https://www.nccn.org/guidelines">nccn.org/guidelines</a>.</p>
+  <p>High scores are kept in this browser only. Made by the Shaw Lab, Moffitt Cancer Center · <a href="https://github.com/Shawlab-Moffitt/oncotreatment-education">Source on GitHub</a></p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- saved best scores ---------- */
+let best={};
+try{best=JSON.parse(localStorage.getItem('onc-arcade-v1')||'{}')||{}}catch(e){best={}}
+function saveBest(k,v){if(!(v>(best[k]||0)))return;best[k]=v;try{localStorage.setItem('onc-arcade-v1',JSON.stringify(best))}catch(e){}showBest()}
+function showBest(){document.querySelectorAll('[data-hs]').forEach(e=>{const v=best[e.dataset.hs];e.textContent=v?'Best '+v:''})}
+
+/* ---------- routing ---------- */
+const MODS={radiation:['beam-lab','modality-match','fraction-frenzy','quickfire'],chemotherapy:['class-sort','tox-detective','cell-cycle'],nccn:['nccn-categories','nccn-preference','nccn-navigator']};
+function route(){let h=location.hash.slice(1),m=Object.keys(MODS).find(k=>k===h||MODS[k].includes(h))||'radiation',g=MODS[m].includes(h)?h:MODS[m][0];
+  for(const k in MODS){$(k).classList.toggle('show',k===m);for(const id of MODS[k])$(id).classList.toggle('show',id===g)}
+  document.querySelectorAll('.mods a').forEach(a=>a.setAttribute('aria-current',a.dataset.m===m));
+  document.querySelectorAll('.cab').forEach(c=>c.setAttribute('aria-current',c.dataset.v===g));
+  if(g==='beam-lab')draw()}
+addEventListener('hashchange',route);
+
+/* ---------- generic "pick the bucket" game ---------- */
+function bucket(id,cfg){const root=$(id);
+  root.insertAdjacentHTML('beforeend',`<div class="hud"><span>Round <b data-r>1</b>/${cfg.n}</span><span>Score <b data-s>0</b></span><span>Streak <b data-k>0</b></span></div>
+   ${cfg.extra?'<div class="cc"><div>':''}<div class="card" data-c></div><div class="choices" data-ch></div>${cfg.extra?'</div>'+cfg.extra+'</div>':''}
+   <div class="note" data-x hidden></div><div class="row" style="margin-top:12px"><button data-nx hidden>Next</button></div>`);
+  const q=s=>root.querySelector(s);let st={};
+  const startG=()=>{st={list:shuffle(cfg.items).slice(0,cfg.n),i:0,s:0,k:0};show()};
+  const show=()=>{const it=st.list[st.i];st.ans=false;q('[data-r]').textContent=st.i+1;q('[data-s]').textContent=st.s;q('[data-k]').textContent=st.k;
+    q('[data-c]').innerHTML=it.t+(it.sub?`<small>${it.sub}</small>`:'');
+    q('[data-ch]').innerHTML=cfg.choices.map(c=>`<button data-o="${c}">${c}</button>`).join('');q('[data-x]').hidden=true;q('[data-nx]').hidden=true;cfg.onShow?.()};
+  q('[data-ch]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||st.ans)return;st.ans=true;const it=st.list[st.i],ok=it.ok.includes(b.dataset.o);
+    st.k=ok?st.k+1:0;st.s+=ok?100*Math.min(st.k,3):0;
+    q('[data-ch]').querySelectorAll('button').forEach(x=>{if(it.ok.includes(x.dataset.o))x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    q('[data-x]').hidden=false;q('[data-x]').innerHTML=`<b>${ok?'Correct.':'Not quite: '+it.ok[0]+'.'}</b> ${it.why}`;
+    q('[data-s]').textContent=st.s;q('[data-k]').textContent=st.k;cfg.onReveal?.(it);
+    const last=st.i>=st.list.length-1;q('[data-nx]').textContent=last?'Play again':'Next';q('[data-nx]').hidden=false;if(last)saveBest(id,st.s)});
+  q('[data-nx]').addEventListener('click',()=>{if(st.i>=st.list.length-1)startG();else{st.i++;show()}});
+  startG()}
+
+/* ---------- generic timed multiple-choice game ---------- */
+const MCQ=[];
+function mcq(id,cfg){const root=$(id);
+  root.insertAdjacentHTML('beforeend',`<div class="hud"><span>Question <b data-r>1</b>/${cfg.n}</span><span>Score <b data-s>0</b></span></div>
+   <div class="tbar"><i data-t style="width:100%"></i></div><div class="qq" data-q></div><div class="opts" data-o></div>
+   <div class="note" data-x hidden></div><div class="row" style="margin-top:12px"><button data-nx hidden>Next</button></div>`);
+  const q=s=>root.querySelector(s);const g={root,st:{}};
+  const startG=()=>{g.st={list:shuffle(cfg.build()).slice(0,cfg.n),i:0,s:0};show()};
+  const show=()=>{const it=g.st.list[g.st.i];g.st.ans=false;g.st.t=cfg.time;q('[data-r]').textContent=g.st.i+1;q('[data-s]').textContent=g.st.s;
+    q('[data-q]').textContent=it[0];q('[data-o]').innerHTML=shuffle(it[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${o}</button>`).join('');
+    q('[data-x]').hidden=true;q('[data-nx]').hidden=true;q('[data-t]').style.width='100%'};
+  g.answer=k=>{if(g.st.ans)return;g.st.ans=true;const it=g.st.list[g.st.i],ok=k===0;if(ok)g.st.s+=50+Math.round(g.st.t/cfg.time*75);
+    q('[data-o]').querySelectorAll('button').forEach(b=>{if(+b.dataset.k===0)b.classList.add('right');else if(+b.dataset.k===k)b.classList.add('wrong')});
+    q('[data-x]').hidden=false;q('[data-x]').innerHTML=`<b>${ok?'Correct.':k<0?'Time up.':'Not quite.'}</b> ${it[2]}`;q('[data-s]').textContent=g.st.s;
+    const last=g.st.i>=g.st.list.length-1;q('[data-nx]').textContent=last?'Play again':'Next';q('[data-nx]').hidden=false;if(last)saveBest(id,g.st.s)};
+  g.tick=()=>{if(g.st.ans||!root.classList.contains('show'))return;g.st.t=Math.max(0,g.st.t-.25);q('[data-t]').style.width=g.st.t/cfg.time*100+'%';if(g.st.t<=0)g.answer(-1)};
+  q('[data-o]').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.answer(+b.dataset.k)});
+  q('[data-nx]').addEventListener('click',()=>{if(g.st.i>=g.st.list.length-1)startG();else{g.st.i++;show()}});
+  MCQ.push(g);startG()}
+setInterval(()=>MCQ.forEach(g=>g.tick()),250);
+
+/* =================== RADIATION =================== */
+const photon=(d,E)=>{const p=E===6?{m:1.5,s:.45,u:.047}:{m:3,s:.3,u:.0337};if(d<0)return 0;
+  return d<p.m?p.s+(1-p.s)*Math.sin(Math.PI/2*d/p.m):Math.exp(-p.u*(d-p.m))};
+const electron=(d,E)=>{if(d<0)return 0;const s=.72+.009*E,pk=E/4.5,rp=E/2,t=.01+.002*E;
+  if(d<pk)return s+(1-s)*Math.sin(Math.PI/2*d/pk);
+  if(d<rp)return (1-t)*Math.cos(Math.PI/2*(d-pk)/(rp-pk))+t;
+  return t*Math.exp(-.03*(d-rp))};
+const pRange=E=>.0022*E**1.77;
+const proton=(d,E,w)=>{const r=pRange(E),sg=.012*r+.1;if(d<0)return 0;
+  if(w<=0){const rise=.35+.012*r;return d<=r?.28+.07*d/r+.65*Math.exp(-(r-d)/rise):Math.exp(-((d-r)**2)/(2*sg*sg))}
+  w=Math.min(w,r);const e=.3+.7*Math.sqrt(w/r),p=r-w;
+  if(d<p)return e+(1-e)*(d/p)**2;
+  if(d<=r)return 1;
+  return Math.exp(-((d-r)**2)/(2*sg*sg))};
+
+const LV=[
+ {n:'Scalp lesion',T:15,tu:[.5,2],oar:[3.5,15],on:'Brain',lim:30,
+  tip:'Electrons suit superficial targets: dose builds quickly then drops to almost nothing past the practical range (about E/2 cm in MeV). Their surface dose is below 100%, so a layer of bolus pulls the high-dose region up to the skin. A single photon beam would irradiate the brain beneath.'},
+ {n:'Chest wall',T:20,tu:[.5,3],oar:[4,9],on:'Lung',lim:50,
+  tip:'After mastectomy the target is a thin shell over the lung. The electron energy is chosen so the 80–90% line reaches the deep edge of the chest wall (R80 is roughly E/3 cm). Too high an energy treats lung; too low leaves the deep chest wall cold.'},
+ {n:'Tumour near the cord',T:22,tu:[9,13],oar:[14.5,16],on:'Spinal cord',lim:20,
+  tip:'This is the Bragg peak at work. A proton beam stops at a range set by its energy, with almost no exit dose, so the cord just beyond the tumour is spared. A single peak is too narrow, so peaks of several energies are stacked into a spread-out Bragg peak (SOBP) that covers the full tumour depth. Photons pass straight through to the cord.'},
+ {n:'Midline pelvis',T:24,tu:[10,14],oar:null,on:'',lim:0,
+  tip:'For a deep, central target, a single photon beam overdoses the tissue it enters through. Parallel-opposed (AP–PA) fields even out the dose, and higher-energy photons (18 MV) penetrate better. Real plans go further: IMRT and VMAT use many beam angles to shape dose around organs. Protons work here too.'}];
+let lv=0,pt='photon',shot=null,anim=0;
+const P={pe:6,pa:'single',ee:9,bol:false,prE:140,prW:0};
+function rawDose(d,T){if(pt==='photon'){const f=photon(d,P.pe);return P.pa==='appa'?f+photon(T-d,P.pe):f}
+  if(pt==='electron')return electron(d+(P.bol?1:0),P.ee);return proton(d,P.prE,P.prW)}
+function evaluate(){const L=LV[lv],st=.05;let mn=1e9;
+  for(let d=L.tu[0];d<=L.tu[1]+1e-9;d+=st)mn=Math.min(mn,rawDose(d,L.T));
+  const k=100/Math.max(mn,.002),pts=[];let hot=0,om=0,hs=0,hn=0;
+  for(let d=0;d<=30+1e-9;d+=st){const v=d<=L.T?rawDose(d,L.T)*k:0;pts.push([d,v]);if(d>L.T)continue;
+    hot=Math.max(hot,v);const inT=d>=L.tu[0]&&d<=L.tu[1],inO=L.oar&&d>=L.oar[0]&&d<=L.oar[1];
+    if(inO)om=Math.max(om,v);if(!inT){hs+=v;hn++}}
+  const bath=hs/hn,pen=Math.max(0,hot-115)*1.2+(L.oar?Math.max(0,om-L.lim)*1.5:0)+bath*.4;
+  return{pts,hot,om,bath,score:Math.max(0,Math.round(100-pen))}}
+const stars=s=>s>=75?3:s>=55?2:s>=35?1:0;
+const starTxt=s=>'★'.repeat(stars(s))+'☆'.repeat(3-stars(s));
+function renderLevels(){$('levels').innerHTML=LV.map((L,i)=>`<button data-l="${i}" class="${i===lv?'on':''}">${i+1}. ${L.n} <span class="stars">${starTxt(best['lv'+i]||0)}</span></button>`).join('')}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;shot=null;$('mets').innerHTML='';$('lesson').textContent='Level '+(lv+1)+': '+LV[lv].n+'. Choose a beam and fire.';renderLevels();draw()});
+const PT=[['photon','Photons'],['electron','Electrons'],['proton','Protons']];
+function renderPT(){$('ptype').innerHTML=PT.map(([k,n])=>`<button data-p="${k}" class="${k===pt?'on':''}">${n}</button>`).join('');
+  const seg=(key,opts)=>`<div class="row">${opts.map(([v,n])=>`<button data-k="${key}" data-v="${v}" class="${String(P[key])===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
+  let h='';
+  if(pt==='photon')h=`<div class="lbl">Energy</div>${seg('pe',[[6,'6 MV'],[18,'18 MV']])}<div class="lbl">Arrangement</div>${seg('pa',[['single','Single beam'],['appa','AP–PA pair']])}`;
+  if(pt==='electron')h=`<div class="lbl">Energy</div>${seg('ee',[[6,'6'],[9,'9'],[12,'12'],[16,'16'],[20,'20 MeV']])}<label class="chk"><input type="checkbox" id="bol" ${P.bol?'checked':''}> 1 cm bolus on the skin</label>`;
+  if(pt==='proton')h=`<div class="lbl">Energy <b id="prEv">${P.prE} MeV → range ${pRange(P.prE).toFixed(1)} cm</b></div><input type="range" id="prE" min="70" max="230" step="1" value="${P.prE}" aria-label="Proton energy">
+    <div class="lbl">Spread-out width <b id="prWv">${P.prW?P.prW+' cm (SOBP)':'pristine peak'}</b></div><input type="range" id="prW" min="0" max="12" step=".5" value="${P.prW}" aria-label="Spread-out Bragg peak width">`;
+  $('pp').innerHTML=h}
+$('ptype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pt=b.dataset.p;renderPT()});
+$('pp').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;P[k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;renderPT()});
+$('pp').addEventListener('input',e=>{const t=e.target;if(t.id==='bol')P.bol=t.checked;
+  if(t.id==='prE'){P.prE=+t.value;$('prEv').textContent=`${P.prE} MeV → range ${pRange(P.prE).toFixed(1)} cm`}
+  if(t.id==='prW'){P.prW=+t.value;$('prWv').textContent=P.prW?P.prW+' cm (SOBP)':'pristine peak'}});
+$('fire').addEventListener('click',()=>{const r=evaluate();shot=r;const L=LV[lv];
+  const bar=(lab,val,max,lim,good)=>`<div class="met">${lab}: <b>${Math.round(val)}%</b>${lim?` <span class="tiny">(limit ${lim}%)</span>`:''}<div class="bar"><i style="width:${Math.min(100,val/max*100)}%;background:${good?'var(--ok)':'var(--oar)'}"></i>${lim?`<s style="left:${lim/max*100}%"></s>`:''}</div></div>`;
+  $('mets').innerHTML=`<div><span id="score">${r.score}</span> <span class="stars">${starTxt(r.score)}</span></div>`+
+   bar('Hottest point',Math.min(r.hot,400),250,115,r.hot<=115)+(L.oar?bar(L.on+' max',Math.min(r.om,400),250,L.lim,r.om<=L.lim):'')+bar('Mean dose, healthy tissue',r.bath,150,0,r.bath<40);
+  $('lesson').innerHTML=`<b>${stars(r.score)===3?'Clean plan.':stars(r.score)?'Workable, but there is a better beam.':'The dose went to the wrong place.'}</b> ${L.tip}`;
+  saveBest('lv'+lv,r.score);saveBest('beam-lab',LV.reduce((s,_,i)=>s+(best['lv'+i]||0),0));renderLevels();
+  const t0=performance.now();cancelAnimationFrame(anim);
+  const step=t=>{const f=reduce?1:Math.min(1,(t-t0)/700);draw(f);if(f<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
+const cv=$('dose');
+function draw(f=1){const L=LV[lv],dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const l=46,r=12,t=14,b=36,X=d=>l+d/30*(W-l-r),Y=v=>t+(1-v/160)*(H-t-b);
+  c.fillStyle='rgba(255,201,168,.10)';c.fillRect(X(0),t,X(L.T)-X(0),H-t-b);
+  c.fillStyle='rgba(255,212,0,.28)';c.fillRect(X(L.tu[0]),t,X(L.tu[1])-X(L.tu[0]),H-t-b);
+  if(L.oar){c.fillStyle='rgba(255,107,91,.30)';c.fillRect(X(L.oar[0]),t,X(L.oar[1])-X(L.oar[0]),H-t-b)}
+  c.font='12px Rubik,sans-serif';c.textBaseline='top';c.textAlign='left';
+  c.fillStyle='#ffd400';c.fillText('Tumour',X(L.tu[0])+4,t+4);
+  if(L.oar){c.fillStyle='#ff9a8f';c.fillText(L.on,X(L.oar[0])+4,t+20)}
+  c.fillStyle='#c9d6ff';if(L.T<29)c.fillText('Air (outside body)',X(L.T)+4,t+4);
+  if(pt==='electron'&&P.bol){c.fillStyle='#5ef0a8';c.fillText('Bolus on skin',l+4,H-b-34)}
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.fillStyle='#c9d6ff';c.textBaseline='middle';c.textAlign='right';
+  for(const v of[0,50,100,150]){c.beginPath();c.moveTo(l,Y(v));c.lineTo(W-r,Y(v));c.stroke();c.fillText(v+'%',l-6,Y(v))}
+  c.strokeStyle='rgba(255,255,255,.45)';c.setLineDash([5,4]);c.beginPath();c.moveTo(l,Y(100));c.lineTo(W-r,Y(100));c.stroke();c.setLineDash([]);
+  c.textAlign='center';c.textBaseline='top';for(let d=0;d<=30;d+=5)c.fillText(d,X(d),H-b+6);
+  c.fillText('Depth (cm)',X(15),H-b+20);
+  c.strokeStyle='#fff';c.beginPath();c.moveTo(X(0),t);c.lineTo(X(0),H-b);c.stroke();
+  c.textAlign='left';c.fillText('Skin',X(0)+4,H-b-16);
+  if(!shot)return;
+  const n=Math.floor(shot.pts.length*f);c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();let over=false;
+  for(let i=0;i<n;i++){const[d,v]=shot.pts[i];if(v>160)over=true;const y=Y(Math.min(v,160));i?c.lineTo(X(d),y):c.moveTo(X(d),y)}c.stroke();
+  if(over&&f===1){c.fillStyle='#ff9a8f';c.textAlign='right';c.fillText('Off scale: dose above 160%',W-r-4,t+38)}}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv);
+
+/* modality match */
+const MOD=[
+ ['3D-CRT','Beams shaped to the target outline on a planning CT, each beam with uniform intensity','Conformal fields from CT-based 3D planning; the workhorse before intensity modulation.'],
+ ['IMRT','Head and neck cancer: varies intensity across each beam to bend dose around the parotid glands','Inverse-planned intensity modulation with a multileaf collimator, giving concave dose shapes.'],
+ ['VMAT','IMRT delivered while the gantry rotates in an arc, with leaves, dose rate and speed all changing','A rotational form of IMRT; usually faster to deliver.'],
+ ['SBRT / SABR','Early peripheral lung cancer in a patient unfit for surgery: 3–5 high-dose fractions','Ablative doses to small extracranial targets with tight margins and image guidance.'],
+ ['SRS','A few small brain metastases treated with one high-dose session','Stereotactic radiosurgery: intracranial, usually one fraction (up to five), e.g. Gamma Knife or linac.'],
+ ['Proton therapy','Childhood brain tumour, where cutting low-dose exit radiation matters for growth and late effects','The Bragg peak deposits dose at a set depth with almost no exit dose.'],
+ ['Electron beam','Superficial skin cancer or a scar boost, with deep tissue to spare','Finite range of roughly E/2 cm; also used for total skin electron therapy in mycosis fungoides.'],
+ ['HDR brachytherapy','Cervical cancer boost with an iridium-192 source driven into applicators by an afterloader','High dose rate: brief temporary insertions, with steep dose fall-off around the source.'],
+ ['LDR brachytherapy','Low-risk prostate cancer with permanent iodine-125 or palladium-103 seeds','Low dose rate: sources stay in place and decay, delivering dose over weeks to months.'],
+ ['Radiopharmaceutical','Metastatic castration-resistant prostate cancer treated with lutetium-177 PSMA-617','Radiation delivered by a targeted drug; others include radium-223 for bone metastases and iodine-131 for thyroid cancer.'],
+ ['IORT','A single dose to the tumour bed while the wound is open during surgery','Intraoperative radiotherapy: normal tissue can be moved out of the way.'],
+ ['IGRT','Cone-beam CT before each fraction to correct the patient position','Image guidance is what makes tighter margins and stereotactic doses safe.']];
+let mm={};
+function mmNew(){const pick=shuffle(MOD).slice(0,6);mm={pick,sel:null,done:0,score:0,t0:Date.now(),last:Date.now(),over:false};
+  $('mmA').innerHTML=pick.map((p,i)=>`<button class="tile mod" data-i="${i}">${p[0]}</button>`).join('');
+  $('mmB').innerHTML=shuffle(pick.map((p,i)=>[i,p[1]])).map(([i,c])=>`<button class="tile" data-j="${i}">${c}</button>`).join('');
+  $('mmlog').innerHTML='';$('mmS').textContent=0;$('mmL').textContent=6;$('mmT').textContent=0}
+setInterval(()=>{if(mm.t0&&!mm.over)$('mmT').textContent=Math.floor((Date.now()-mm.t0)/1000)},500);
+$('mmA').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('done'))return;
+  $('mmA').querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mm.sel=+b.dataset.i});
+$('mmB').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||b.classList.contains('done')||mm.sel===null)return;
+  const a=$('mmA').querySelector(`[data-i="${mm.sel}"]`);
+  if(+b.dataset.j===mm.sel){const p=mm.pick[mm.sel],secs=(Date.now()-mm.last)/1000;mm.score+=100+Math.max(0,Math.round(50-secs*5));mm.last=Date.now();
+    a.classList.replace('sel','done');b.classList.add('done');mm.done++;
+    $('mmlog').insertAdjacentHTML('afterbegin',`<div><b>${p[0]}</b>: ${p[2]}</div>`);
+    if(mm.done===6){mm.over=true;const s=Math.round(mm.score);$('mmlog').insertAdjacentHTML('afterbegin',`<div><b style="color:var(--acc)">Round clear in ${$('mmT').textContent}s, ${s} points.</b></div>`);saveBest('modality-match',s)}}
+  else{mm.score=Math.max(0,mm.score-25);for(const x of[a,b]){x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')}}
+  mm.sel=null;$('mmA').querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));
+  $('mmS').textContent=Math.round(mm.score);$('mmL').textContent=6-mm.done});
+$('mmNew').addEventListener('click',mmNew);
+
+/* fraction frenzy */
+const SCH=[[30,2,'Conventional curative course'],[35,2,'Head and neck, definitive'],[25,2,'Pre-operative or adjuvant course'],[15,2.67,'Moderate hypofractionation (breast)'],[5,5.2,'Ultra-hypofractionated whole breast'],[20,3,'Moderately hypofractionated prostate'],[3,18,'Lung SBRT'],[5,7.25,'Prostate SBRT'],[1,8,'Single fraction for bone pain'],[5,4,'Short palliative course'],[10,3,'Palliative course'],[4,12,'Lung SBRT'],[28,1.8,'Pelvic course']];
+const bed=(n,d,ab)=>n*d*(1+d/ab),eq=(n,d,ab)=>bed(n,d,ab)/(1+2/ab);
+const fmt=x=>Math.round(x*10)/10;
+let ff={};
+function ffStart(){ff={r:0,s:0,k:0};ffRound()}
+function ffRound(){ff.r++;let a,b;do{[a,b]=shuffle(SCH)}while(Math.abs(bed(a[0],a[1],10)-bed(b[0],b[1],10))<3||Math.abs(bed(a[0],a[1],3)-bed(b[0],b[1],3))<3);
+  ff.q=R(['tumour','late']);ff.c=[a,b];ff.ans=false;
+  $('ffQ').textContent=ff.q==='tumour'?'Which schedule gives the higher tumour BED (α/β = 10 Gy)?':'Which schedule is harder on late-reacting tissue, i.e. higher BED at α/β = 3 Gy?';
+  $('ffC').innerHTML=ff.c.map((s,i)=>`<button class="sch" data-i="${i}"><b>${fmt(s[0]*s[1])} Gy / ${s[0]} fx</b>${s[2]}, ${s[1]} Gy per fraction<div class="out"></div></button>`).join('');
+  $('ffN').hidden=true;$('ffNext').hidden=true;$('ffR').textContent=ff.r;$('ffS').textContent=ff.s;$('ffK').textContent=ff.k}
+$('ffC').addEventListener('click',e=>{const b=e.target.closest('.sch');if(!b||ff.ans)return;ff.ans=true;
+  const ab=ff.q==='tumour'?10:3,v=ff.c.map(s=>bed(s[0],s[1],ab)),win=v[0]>v[1]?0:1,ok=+b.dataset.i===win;
+  ff.k=ok?ff.k+1:0;ff.s+=ok?100*Math.min(ff.k,4):0;
+  $('ffC').querySelectorAll('.sch').forEach((x,i)=>{const s=ff.c[i];x.classList.add(i===win?'ok':'no');
+    x.querySelector('.out').innerHTML=`BED<sub>10</sub> ${fmt(bed(s[0],s[1],10))} Gy · EQD2<sub>10</sub> ${fmt(eq(s[0],s[1],10))} Gy<br>BED<sub>3</sub> ${fmt(bed(s[0],s[1],3))} Gy · EQD2<sub>3</sub> ${fmt(eq(s[0],s[1],3))} Gy`});
+  const big=ff.c.some(s=>s[1]>=8);
+  $('ffN').hidden=false;$('ffN').innerHTML=`<b>${ok?'Correct':'Not this time'}.</b> ${ab===3?'Late-reacting tissues have a low α/β, so the d/(α/β) term grows fast as dose per fraction rises.':'Tumour BED depends mostly on total dose, with a smaller bonus for larger fractions.'}${big?' At very high doses per fraction (SBRT, SRS) the linear-quadratic model is less reliable, so treat these numbers as rough comparisons.':''}`;
+  $('ffS').textContent=ff.s;$('ffK').textContent=ff.k;
+  if(ff.r>=10){$('ffNext').textContent='Play again';saveBest('fraction-frenzy',ff.s)}else $('ffNext').textContent='Next round';$('ffNext').hidden=false});
+$('ffNext').addEventListener('click',()=>ff.r>=10?ffStart():ffRound());
+
+/* quickfire: [question, [correct, ...distractors], explanation] */
+const QZ=[
+ ['One gray (Gy) is defined as…',['1 joule absorbed per kilogram','1 joule absorbed per gram','100 rad per gram','1 sievert per second'],'The gray is absorbed energy per unit mass: 1 J/kg (= 100 rad).'],
+ ['Which DNA lesion is the main cause of radiation cell kill?',['Double-strand break','Single-strand break','Base mismatch','Thymine dimer'],'Unrepaired or misrepaired double-strand breaks lead to lethal chromosome aberrations and mitotic catastrophe.'],
+ ['With X-rays, most DNA damage is caused…',['Indirectly, by free radicals formed from water','Directly, by photons hitting DNA','By heating the tissue','By activating apoptosis receptors only'],'About two-thirds of X-ray damage is indirect, through hydroxyl radicals produced in water.'],
+ ['Why are hypoxic tumour regions a problem?',['Oxygen "fixes" radiation damage, so hypoxic cells are about 2–3× more resistant','Hypoxic cells divide faster','Hypoxia blocks the beam','Hypoxic cells absorb less dose'],'This is the oxygen enhancement ratio, roughly 2.5–3 for X-rays.'],
+ ['Which of these is NOT one of the classic 4 Rs of radiobiology?',['Resection','Repair','Reoxygenation','Repopulation'],'The 4 Rs are repair, reoxygenation, redistribution (reassortment) and repopulation; radiosensitivity is sometimes added as a 5th.'],
+ ['Why split treatment into many fractions?',['Normal tissues repair sublethal damage between fractions, while tumours reoxygenate and redistribute','To let the machine cool','To reduce the total dose needed','Because the tumour cannot be seen on day one'],'Fractionation exploits differences in repair and the other Rs between tumour and normal tissue.'],
+ ['How does a medical linac produce megavoltage X-rays?',['Accelerated electrons strike a high-Z target (bremsstrahlung)','A cobalt-60 source decays','Protons hit a beryllium target','A cathode-ray tube at kilovolt energy'],'Electrons accelerated by microwaves hit a tungsten target; the beam can also be used as electrons with the target removed.'],
+ ['What is the multileaf collimator (MLC) for?',['Shaping the beam to the target','Measuring dose in the patient','Cooling the target','Imaging bone'],'Dozens of motorised tungsten leaves shape each field; moving them during delivery gives IMRT and VMAT.'],
+ ['Why do megavoltage photon beams spare the skin?',['Dose builds up below the surface before reaching its maximum','The skin is radioresistant','Bolus is always used','The beam is filtered by air'],'Secondary electrons travel forward, so maximum dose lies about 1.5 cm deep at 6 MV and about 3 cm at 18 MV.'],
+ ['Neoadjuvant radiotherapy is given…',['Before definitive surgery','After surgery','Only for symptom relief','During surgery'],'Neoadjuvant treatment (e.g., in rectal cancer) can shrink tumours and lower local recurrence before an operation.'],
+ ['Which is a typical LATE effect of radiation?',['Fibrosis','Oral mucositis','Moist desquamation','Acute diarrhoea'],'Late effects appear months to years later in slowly renewing tissues; the others are acute effects.'],
+ ['Typical α/β of late-reacting normal tissue such as spinal cord?',['About 2–3 Gy','About 10 Gy','About 25 Gy','About 0.1 Gy'],'Low α/β makes late tissues sensitive to dose per fraction; most tumours and early-reacting tissues are about 10 Gy (prostate cancer is an exception, around 1.5).'],
+ ['What gives protons their dosimetric advantage?',['The Bragg peak, with almost no exit dose','A higher skin dose','A larger penumbra at depth','They need no planning CT'],'Dose rises sharply at the end of the range and falls to near zero just beyond it.'],
+ ['In brachytherapy, dose falls steeply away from the source mainly because of…',['The inverse square law','Bremsstrahlung','The Bragg peak','The oxygen effect'],'Close to a source, distance dominates, so the target gets a high dose while nearby tissue is relatively spared.'],
+ ['What is a CT simulation?',['A planning CT scan in the exact treatment position with immobilisation','A computer game used for training','A diagnostic scan of the whole body','A test dose of radiation'],'Contours and the plan are built on this scan, with marks or tattoos to reproduce the position each day.'],
+ ['A common palliative schedule for a painful bone metastasis is…',['8 Gy in a single fraction','70 Gy in 35 fractions','54 Gy in 3 fractions','0.5 Gy daily for 2 months'],'A single 8 Gy fraction relieves pain about as well as longer courses, with more re-treatment needed later.'],
+ ['What does IGRT add to treatment?',['Imaging before or during delivery to verify and correct position','Intensity modulation','Increased dose rate','Immune stimulation'],'Cone-beam CT, kV imaging or surface guidance reduce setup error and allow smaller margins.']];
+
+/* =================== CHEMOTHERAPY =================== */
+const CL=['Alkylating agent','Platinum agent','Antimetabolite','Topoisomerase inhibitor','Anthracycline','Taxane','Vinca alkaloid','Antitumour antibiotic'];
+/* [drug, class, phase, note, extra accepted classes] */
+const DR=[
+ ['Cyclophosphamide','Alkylating agent','Any phase','Prodrug activated in the liver. Its metabolite acrolein causes haemorrhagic cystitis; prevent with hydration and mesna (at high doses).'],
+ ['Ifosfamide','Alkylating agent','Any phase','Haemorrhagic cystitis (give mesna), encephalopathy and renal tubular damage (Fanconi syndrome).'],
+ ['Bendamustine','Alkylating agent','Any phase','Used in CLL and indolent lymphomas; marked lymphopenia raises the risk of opportunistic infection.'],
+ ['Temozolomide','Alkylating agent','Any phase','Oral and crosses the blood–brain barrier; given with radiotherapy for glioblastoma. Benefit is greater when the MGMT promoter is methylated.'],
+ ['Busulfan','Alkylating agent','Any phase','Used in conditioning before stem cell transplant. Can cause seizures (give prophylaxis), pulmonary fibrosis and sinusoidal obstruction syndrome.'],
+ ['Melphalan','Alkylating agent','Any phase','Myeloma; high-dose melphalan is the standard conditioning before autologous transplant.'],
+ ['Carmustine (BCNU)','Alkylating agent','Any phase','A lipophilic nitrosourea that crosses the blood–brain barrier. Causes delayed myelosuppression and pulmonary toxicity.'],
+ ['Cisplatin','Platinum agent','Any phase','Forms DNA crosslinks. Nephrotoxic (hydrate, replace magnesium), ototoxic, neurotoxic and highly emetogenic.',['Alkylating agent']],
+ ['Carboplatin','Platinum agent','Any phase','Dosed to a target AUC from kidney function (Calvert formula). Myelosuppression, especially thrombocytopenia, is dose-limiting.',['Alkylating agent']],
+ ['Oxaliplatin','Platinum agent','Any phase','Backbone of FOLFOX. Causes acute cold-triggered dysaesthesia and a cumulative sensory neuropathy.',['Alkylating agent']],
+ ['Methotrexate','Antimetabolite','S','Inhibits dihydrofolate reductase. High doses need leucovorin rescue and alkaline urine; glucarpidase if levels stay toxic with kidney failure.'],
+ ['Pemetrexed','Antimetabolite','S','Multitargeted antifolate for non-squamous NSCLC and mesothelioma. Folic acid and vitamin B12 supplements cut its toxicity.'],
+ ['5-Fluorouracil','Antimetabolite','S','Inhibits thymidylate synthase; leucovorin strengthens it. Patients with DPD deficiency (DPYD variants) can have severe toxicity; uridine triacetate is the antidote.'],
+ ['Capecitabine','Antimetabolite','S','Oral prodrug of 5-FU. Classic toxicity: hand–foot syndrome (palmar–plantar erythrodysaesthesia).'],
+ ['Gemcitabine','Antimetabolite','S','Nucleoside analogue used in pancreatic, bladder, lung and other cancers. Myelosuppression and flu-like symptoms; a potent radiosensitiser.'],
+ ['Cytarabine','Antimetabolite','S','Backbone of AML therapy. High doses cause cerebellar toxicity and conjunctivitis (prevent with steroid eye drops).'],
+ ['Fludarabine','Antimetabolite','S','Purine analogue. Profound immunosuppression with opportunistic infections; autoimmune haemolytic anaemia.'],
+ ['Irinotecan','Topoisomerase inhibitor','S','Topoisomerase I inhibitor. Early cholinergic diarrhoea (treat with atropine) and late diarrhoea (loperamide). UGT1A1*28 raises neutropenia risk.'],
+ ['Topotecan','Topoisomerase inhibitor','S','Topoisomerase I inhibitor for small-cell lung and ovarian cancer; myelosuppression is dose-limiting.'],
+ ['Etoposide','Topoisomerase inhibitor','S/G2','Topoisomerase II inhibitor (epipodophyllotoxin). Myelosuppression and a risk of secondary leukaemia with 11q23 (KMT2A) rearrangements.'],
+ ['Doxorubicin','Anthracycline','Any phase','Intercalates DNA, inhibits topoisomerase II and makes free radicals. Cumulative-dose cardiomyopathy (dexrazoxane can protect), red urine, vesicant.',['Topoisomerase inhibitor','Antitumour antibiotic']],
+ ['Daunorubicin','Anthracycline','Any phase','With cytarabine in "7+3" AML induction. Cardiotoxic like other anthracyclines.',['Topoisomerase inhibitor','Antitumour antibiotic']],
+ ['Epirubicin','Anthracycline','Any phase','Used in breast cancer; cumulative-dose cardiotoxicity.',['Topoisomerase inhibitor','Antitumour antibiotic']],
+ ['Paclitaxel','Taxane','M','Stabilises microtubules. Hypersensitivity reactions from its Cremophor vehicle (premedicate), peripheral neuropathy, alopecia.'],
+ ['Docetaxel','Taxane','M','Stabilises microtubules. Fluid retention (dexamethasone premedication), neutropenia, nail changes.'],
+ ['Nab-paclitaxel','Taxane','M','Albumin-bound paclitaxel without Cremophor, so fewer hypersensitivity reactions and no premedication; used in pancreatic and breast cancer.'],
+ ['Vincristine','Vinca alkaloid','M','Blocks microtubule assembly. Neurotoxicity (neuropathy, constipation, ileus) with little marrow toxicity. Fatal if given intrathecally: give in a minibag.'],
+ ['Vinblastine','Vinca alkaloid','M','Part of ABVD for Hodgkin lymphoma; more myelosuppressive than vincristine.'],
+ ['Vinorelbine','Vinca alkaloid','M','Used in lung and breast cancer; neutropenia, vesicant.'],
+ ['Bleomycin','Antitumour antibiotic','G2','Free-radical DNA breaks. Pulmonary fibrosis, fever and skin changes, but little myelosuppression; part of ABVD and BEP.'],
+ ['Mitomycin','Antitumour antibiotic','Any phase','Crosslinks DNA. With 5-FU and radiotherapy for anal cancer; used intravesically for bladder cancer; can cause haemolytic uraemic syndrome.',['Alkylating agent']]];
+
+/* toxicity detective: [vignette, culprit, explanation] */
+const TX=[
+ ['Painful haematuria with clots a day after a high-dose infusion given without mesna.','Cyclophosphamide','Acrolein, a metabolite, injures the bladder lining. Mesna binds acrolein in the urine; ifosfamide does the same.'],
+ ['Dry cough, dyspnoea and falling diffusing capacity during ABVD for Hodgkin lymphoma.','Bleomycin','Bleomycin pulmonary toxicity is dose-related and worse with age, renal impairment and high inspired oxygen.'],
+ ['Tingling in the hands and throat tightness triggered by a cold drink, hours after FOLFOX.','Oxaliplatin','Acute cold-induced dysaesthesia is typical of oxaliplatin; a cumulative sensory neuropathy develops with repeated cycles.'],
+ ['Heart failure with reduced ejection fraction years after breast cancer treatment.','Doxorubicin','Anthracycline cardiomyopathy is cumulative-dose-related; monitor ejection fraction and respect lifetime limits.'],
+ ['Severe constipation, jaw pain and foot drop, with normal blood counts.','Vincristine','Vincristine is neurotoxic (peripheral and autonomic) but spares the marrow.'],
+ ['Tinnitus, high-frequency hearing loss and rising creatinine.','Cisplatin','Cisplatin is ototoxic and nephrotoxic; hydration and magnesium replacement reduce kidney injury.'],
+ ['Sweating, abdominal cramps and diarrhoea within an hour of the infusion.','Irinotecan','Early cholinergic syndrome from irinotecan responds to atropine; late diarrhoea needs aggressive loperamide.'],
+ ['Red, painful, peeling palms and soles on an oral fluoropyrimidine.','Capecitabine','Hand–foot syndrome; managed by dose interruption or reduction.'],
+ ['Ataxia, nystagmus and slurred speech during high-dose consolidation for AML.','Cytarabine','High-dose cytarabine causes cerebellar toxicity; check neurology before each dose and stop if it appears.'],
+ ['Flushing, bronchospasm and low blood pressure minutes into the first infusion of a taxane.','Paclitaxel','Hypersensitivity is largely from the Cremophor vehicle; premedicate with a steroid and antihistamines.'],
+ ['Severe mucositis and rising creatinine with persistently high drug levels after a high-dose infusion.','Methotrexate','Delayed clearance of high-dose methotrexate: increase leucovorin and consider glucarpidase.'],
+ ['Life-threatening mucositis, diarrhoea and neutropenia after the first cycle; a DPYD variant is found.','5-Fluorouracil','DPD deficiency stops 5-FU breakdown. Pre-treatment DPYD testing allows dose reduction; uridine triacetate is the antidote.'],
+ ['Generalised oedema and pleural effusions building over several cycles.','Docetaxel','Docetaxel fluid retention is cumulative; dexamethasone premedication reduces it.'],
+ ['A generalised seizure during conditioning for stem cell transplant.','Busulfan','Busulfan crosses into the CNS; seizure prophylaxis (e.g. levetiracetam) is standard.'],
+ ['Confusion and drowsiness during an infusion, with a normal head CT.','Ifosfamide','Ifosfamide encephalopathy is usually reversible; methylene blue is sometimes used.']];
+const TXD=[...new Set(TX.map(t=>t[1]))];
+
+/* =================== NCCN =================== */
+const NC=[
+ {t:'Two large randomised phase 3 trials show an overall survival benefit. 94% of the panel agree the treatment is appropriate.',ok:['1'],why:'High-level evidence plus uniform consensus (≥85%) gives category 1.'},
+ {t:'A phase 3 trial and a meta-analysis support the regimen; 88% of the panel vote in favour.',ok:['1'],why:'High-level evidence with ≥85% agreement: category 1.'},
+ {t:'Supported by single-arm phase 2 trials and the panel\'s clinical experience. 91% vote in favour.',ok:['2A'],why:'Lower-level evidence with uniform consensus (≥85%) is category 2A, the most common category.'},
+ {t:'A recommendation printed in the algorithm with no category label beside it.',ok:['2A'],why:'All recommendations are category 2A unless otherwise indicated.'},
+ {t:'Retrospective series and expert experience; 89% of the panel agree.',ok:['2A'],why:'Lower-level evidence, but uniform consensus: 2A.'},
+ {t:'Retrospective data only; 70% of the panel agree the option is appropriate.',ok:['2B'],why:'Lower-level evidence with consensus between 50% and 85%: category 2B.'},
+ {t:'A small phase 2 study; 55% of the panel vote in favour, with no major disagreement.',ok:['2B'],why:'Consensus but not uniform consensus: 2B.'},
+ {t:'Phase 3 data exist, but only 40% of the panel think the intervention is appropriate.',ok:['3'],why:'Category 3 reflects major disagreement, whatever the level of evidence; it needs at least 25% support to be listed at all.'},
+ {t:'Case reports only, and the panel is sharply divided: 30% in favour.',ok:['3'],why:'Major disagreement means category 3.'},
+ {t:'Phase 2 data; 86% of the panel agree.',ok:['2A'],why:'86% clears the 85% bar for uniform consensus, and the evidence is lower-level: 2A.'}];
+const NP=[
+ {t:'Best efficacy and safety among the options, strongest evidence, reasonably priced.',ok:['Preferred'],why:'Superior efficacy, safety and evidence (and affordability where relevant) earns "preferred".'},
+ {t:'Similar effectiveness to the preferred regimen but noticeably more toxic.',ok:['Other recommended'],why:'Somewhat more toxic options are "other recommended".'},
+ {t:'Promising early results, but follow-up is short and data are immature.',ok:['Other recommended'],why:'Options based on less mature data sit in "other recommended".'},
+ {t:'Same outcomes as the preferred option at several times the cost.',ok:['Other recommended'],why:'Significantly less affordable for similar outcomes: "other recommended".'},
+ {t:'Only for patients whose tumour carries a specific rare alteration named in the recommendation.',ok:['Useful in certain circumstances'],why:'Options for a defined subgroup are "useful in certain circumstances".'},
+ {t:'For patients too frail for the standard combination, as defined in the footnote.',ok:['Useful in certain circumstances'],why:'Used in selected populations defined with the recommendation.'},
+ {t:'Slightly less effective than the preferred regimen, with a similar side-effect profile.',ok:['Other recommended'],why:'"May be somewhat less efficacious" describes "other recommended".'},
+ {t:'For patients with a contraindication to the preferred drug, such as a severe allergy.',ok:['Useful in certain circumstances'],why:'A defined subgroup: "useful in certain circumstances".'},
+ {t:'Clearly the most effective, safest and best-supported first-line choice.',ok:['Preferred'],why:'That is the definition of preferred.'}];
+const NQ=[
+ ['What is NCCN?',['A not-for-profit alliance of 33 US cancer centres','A US government agency','A drug manufacturer consortium','An international oncology journal'],'NCCN member institutions fund guideline development through dues; industry support is not accepted for direct guideline-development costs.'],
+ ['On a guideline marked "Version 3.2026", what does the version tell you?',['It is the third update issued in 2026','It is valid for three years from 2026','It covers stage III disease','It is the third tumour type of 2026'],'Guidelines are updated continuously; always check that you are reading the latest version.'],
+ ['If no category is shown next to a recommendation, it is…',['Category 2A','Category 1','Category 2B','Not a recommendation'],'All recommendations are 2A unless otherwise noted.'],
+ ['Where do you find the evidence and references behind the recommendations?',['The Discussion section','The footnotes only','The patient version','The version history'],'The algorithm pages give the recommendations; the Discussion section summarises the supporting literature.'],
+ ['How should footnotes on an algorithm page be treated?',['As part of the recommendation: they hold conditions and qualifications','As optional background reading','As advertising','As references only'],'Footnotes often define who a recommendation applies to, or how to give it.'],
+ ['Which NCCN resource do CMS and many insurers recognise for drug coverage decisions?',['NCCN Drugs & Biologics Compendium','NCCN Guidelines for Patients','NCCN Evidence Blocks','NCCN Annual Report'],'The Compendium lists drug and biologic uses drawn from the guidelines and is an authoritative reference for oncology coverage policy.'],
+ ['NCCN Evidence Blocks rate five measures. Which is NOT one of them?',['Ease of administration','Efficacy','Safety','Affordability'],'The five are efficacy, safety, quality and quantity of evidence, consistency of evidence, and affordability.'],
+ ['When citing both, which comes first?',['Category of evidence and consensus, then category of preference','Preference, then evidence','Only one may be cited','The Evidence Block score'],'NCCN\'s own referencing guidance puts the category of evidence first, e.g. "category 1, preferred".'],
+ ['What does NCCN say is the best management for any patient with cancer?',['Taking part in a clinical trial','The preferred regimen in every case','Whatever the payer approves','Watchful waiting'],'Clinical trial participation is encouraged at every step of the algorithms.'],
+ ['Are the guidelines binding rules for treating an individual patient?',['No: they summarise evidence and consensus, and clinicians apply judgement to each patient','Yes, deviation is prohibited','Only category 1 items are binding','Only in NCCN member centres'],'They are a statement of evidence and consensus; individual circumstances and patient preferences still guide care.'],
+ ['Who writes each guideline?',['A multidisciplinary panel of experts from member institutions','A single author per tumour type','Pharmaceutical sponsors','Patient advocacy groups alone'],'Each panel has a chair, a vice chair and members from several specialties across NCCN institutions.'],
+ ['Which NCCN product is written in plain language for patients and caregivers?',['NCCN Guidelines for Patients','NCCN Compendium','NCCN Chemotherapy Order Templates','NCCN Imaging AUC'],'The patient versions translate the clinician guidelines into plain language.'],
+ ['Which NCCN tool adapts recommendations to settings with fewer resources?',['The NCCN Framework for Resource Stratification','The Biomarkers Compendium','Evidence Blocks','The Discussion section'],'The Framework, launched in 2015, sets out stratified options for settings with limited resources.'],
+ ['What does "category 2B" mean?',['Lower-level evidence; the panel agrees, but not uniformly (50% to under 85%)','High-level evidence with uniform consensus','Major panel disagreement','Experimental and not recommended'],'2B options are still recommendations; agreement is simply less uniform.'],
+ ['In which digital format can clinicians now ask an AI chat questions that are answered from NCCN Guidelines content?',['NCCN Guidelines Navigator','NCCN Evidence Blocks','NCCN Annual Report','NCCN Templates'],'NCCN added an AI chat to the Guidelines Navigator in December 2026, built on structured guideline data.']];
+
+/* ---------- boot ---------- */
+function start(d){if(d&&d.P){Object.assign(P,d.P);pt=d.pt||pt;lv=d.lv|0}
+  showBest();renderLevels();renderPT();mmNew();ffStart();
+  mcq('quickfire',{n:10,time:15,build:()=>QZ});
+  bucket('class-sort',{n:10,choices:CL,items:DR.map(d=>({t:d[0],ok:[d[1],...(d[4]||[])],why:d[3]}))});
+  mcq('tox-detective',{n:10,time:20,build:()=>TX.map(t=>[t[0],[t[1],...shuffle(TXD.filter(x=>x!==t[1])).slice(0,3)],t[2]])});
+  const ring=`<svg id="ring" viewBox="0 0 260 260" aria-label="Cell cycle: G1, S, G2 and M phases"><g transform="rotate(-90 130 130)" fill="none" stroke-width="44">
+    <circle data-ph="G1" cx="130" cy="130" r="92" stroke="#2f58e0" stroke-dasharray="238.8 700"/>
+    <circle data-ph="S" cx="130" cy="130" r="92" stroke="#ffd400" stroke-dasharray="174.6 700" transform="rotate(150 130 130)"/>
+    <circle data-ph="G2" cx="130" cy="130" r="92" stroke="#ff6b5b" stroke-dasharray="78.3 700" transform="rotate(260 130 130)"/>
+    <circle data-ph="M" cx="130" cy="130" r="92" stroke="#5ef0a8" stroke-dasharray="78.3 700" transform="rotate(310 130 130)"/></g>
+    <g font-size="15" font-weight="700" text-anchor="middle" font-family="Rubik,sans-serif"><text x="219" y="111" fill="#fff">G1</text><text x="91" y="219" fill="#0a1d6e">S</text><text x="42" y="111" fill="#0a1d6e">G2</text><text x="91" y="52" fill="#0a1d6e">M</text>
+    <text id="ringC" x="130" y="135" fill="#fff" font-size="13">?</text></g></svg>`;
+  const ringSet=ph=>{document.querySelectorAll('#ring circle').forEach(c=>c.classList.toggle('dim',!!ph&&!ph.includes(c.dataset.ph)&&!ph.includes('Any phase')))};
+  bucket('cell-cycle',{n:10,choices:['G1','S','G2','M','Any phase'],extra:ring,
+    items:DR.map(d=>({t:d[0],sub:d[1],ok:d[2]==='S/G2'?['S','G2']:[d[2]],why:(d[2]==='Any phase'?'Cell-cycle non-specific: damages DNA whether or not the cell is dividing at that moment. ':d[2]==='S/G2'?'Most active in late S and G2. ':'Most active in '+d[2]+' phase. ')+d[3]})),
+    onShow:()=>{ringSet(null);$('ringC').textContent='?'},onReveal:it=>{ringSet(it.ok);$('ringC').textContent=it.ok.join(' / ')}});
+  bucket('nccn-categories',{n:8,choices:['1','2A','2B','3'],items:NC});
+  bucket('nccn-preference',{n:8,choices:['Preferred','Other recommended','Useful in certain circumstances'],items:NP});
+  mcq('nccn-navigator',{n:10,time:20,build:()=>NQ});
+  route()}
+window.claude?.hot?.snapshot?.(()=>({lv,pt,P}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+/* let a parent page size an embedding iframe */
+if(window.parent!==window){const post=()=>parent.postMessage({type:'oncotreatment-height',height:document.documentElement.scrollHeight},'*');const rs=new ResizeObserver(post);rs.observe(document.body);addEventListener('hashchange',post)}
+}
+</script>
+</body>
+</html>
