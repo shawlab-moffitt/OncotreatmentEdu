@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oncotreatment Education</title>
-<meta name="claude:search" content="Oncotreatment Education: interactive teaching games on cancer treatment in three modules: radiation therapy, chemotherapy drug classes and how to read the NCCN Guidelines. Players fire beams at tumours, sort chemotherapy drugs by class and cell-cycle phase, identify drug toxicities, and grade guideline recommendations by evidence category and preference. Retro arcade look in Cherenkov blue and hazard yellow, like an educational game or trivia arcade.">
+<meta name="claude:search" content="Oncotreatment Education: interactive teaching games on cancer treatment in seven modules: radiation therapy, chemotherapy, NCCN Guidelines, targeted therapy, immunotherapy, staging and oncologic emergencies. Players fire beams at tumours, sort chemotherapy drugs by class and cell-cycle phase, identify drug toxicities, and grade guideline recommendations by evidence category and preference. Retro arcade look in Cherenkov blue and hazard yellow, like an educational game or trivia arcade.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +41,10 @@ button:hover{border-color:var(--acc)}
     <a href="#radiation" data-m="radiation">1 · Radiation therapy</a>
     <a href="#chemotherapy" data-m="chemotherapy">2 · Chemotherapy</a>
     <a href="#nccn" data-m="nccn">3 · NCCN Guidelines</a>
+    <a href="#targeted" data-m="targeted">4 · Targeted therapy</a>
+    <a href="#immunotherapy" data-m="immunotherapy">5 · Immunotherapy</a>
+    <a href="#staging" data-m="staging">6 · Staging</a>
+    <a href="#emergencies" data-m="emergencies">7 · Oncologic emergencies</a>
   </nav>
 </header>
 
@@ -344,6 +348,181 @@ button:hover{border-color:var(--acc)}
 </div>
 </section>
 
+<!-- =================== MODULE 4: TARGETED THERAPY =================== -->
+<section class="module" id="targeted">
+<div class="wrap intro">
+  <div>
+    <h2>Targeted therapy</h2>
+    <p><strong>Targeted therapies</strong> act on a specific molecular change that a cancer depends on to grow, such as an overactive kinase, an amplified receptor or a broken DNA repair pathway. Because they hit a defined target, they work best in tumours that carry it, so <strong>biomarker testing comes first</strong>: immunohistochemistry, FISH, next-generation sequencing of tissue, or a liquid biopsy of circulating tumour DNA.</p>
+    <p>The two big families are small-molecule inhibitors that enter the cell (often ending in -nib) and monoclonal antibodies that bind outside it (ending in -mab). Antibody–drug conjugates use an antibody to deliver a chemotherapy payload. Some approvals are tumour-agnostic: they follow the alteration, not the organ. Resistance usually comes from new mutations in the target or bypass pathways.</p>
+    <div class="facts">
+      <div><b>-nib</b><span>small-molecule inhibitor, usually of a kinase, taken orally</span></div>
+      <div><b>-mab</b><span>monoclonal antibody, given intravenously or subcutaneously</span></div>
+      <div><b>Test first</b><span>the biomarker decides who benefits</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="A growth factor receptor in the cell membrane: an antibody blocks it from outside, a kinase inhibitor blocks the kinase inside, and an antibody-drug conjugate carries a toxic payload into the cell">
+    <rect x="0" y="150" width="520" height="26" fill="#ffc9a8" opacity=".9"/>
+    <text x="8" y="20" font-size="12" fill="#c9d6ff">Outside the cell</text><text x="8" y="200" font-size="12" fill="#c9d6ff">Inside the cell</text>
+    <rect x="232" y="62" width="22" height="88" rx="10" fill="#e9eefc"/><rect x="262" y="62" width="22" height="88" rx="10" fill="#e9eefc"/>
+    <rect x="226" y="176" width="64" height="56" rx="12" fill="#ffd400"/>
+    <circle cx="258" cy="204" r="11" fill="#ff6b5b" stroke="#fff" stroke-width="2"/>
+    <g stroke="#5ef0a8" stroke-width="7" stroke-linecap="round" fill="none"><path d="M196 18L196 46M196 46L178 70M196 46L214 70"/></g>
+    <line x1="214" y1="70" x2="232" y2="84" stroke="#5ef0a8" stroke-width="2"/>
+    <g stroke="#9fb0e8" stroke-width="7" stroke-linecap="round" fill="none"><path d="M420 30L420 58M420 58L402 82M420 58L438 82"/></g>
+    <circle cx="420" cy="24" r="8" fill="#ff6b5b"/>
+    <path d="M420 96V200" stroke="#9fb0e8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah2)"/>
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb0e8"/></marker></defs>
+    <path d="M258 232V282" stroke="#fff" stroke-width="2"/><path d="M246 262L270 286M270 262L246 286" stroke="#ff6b5b" stroke-width="4"/>
+    <g font-size="12" fill="#fff">
+      <text x="20" y="62" font-weight="700" fill="#5ef0a8">Monoclonal antibody</text><text x="20" y="78">(-mab) blocks the</text><text x="20" y="94">receptor from outside</text>
+      <text x="300" y="196" font-weight="700" fill="#ffd400">Kinase domain</text><text x="300" y="212">Inhibitor (-nib) sits</text><text x="300" y="228">in its ATP pocket</text>
+      <text x="430" y="112" font-weight="700" fill="#c9d6ff">Antibody–drug</text><text x="430" y="128" font-weight="700" fill="#c9d6ff">conjugate</text>
+      <text x="330" y="250">payload released inside</text>
+      <text x="200" y="306">Growth signal blocked</text>
+    </g>
+  </svg>
+</div>
+<nav class="wrap cabs three" aria-label="Targeted therapy games">
+  <a class="cab" href="#tt-biomarker" data-v="tt-biomarker"><b class="px">Biomarker match</b><span>Which drug fits the alteration?</span><em data-hs="tt-biomarker"></em></a>
+  <a class="cab" href="#tt-names" data-v="tt-names"><b class="px">Name decoder</b><span>Read the drug class from its name</span><em data-hs="tt-names"></em></a>
+  <a class="cab" href="#tt-tox" data-v="tt-tox"><b class="px">Side-effect sleuth</b><span>Spot the on-target toxicity</span><em data-hs="tt-tox"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="tt-biomarker" data-mcq><h3>Biomarker match</h3><p class="how">Each card names a tumour and its actionable alteration. Pick a drug that targets it. Ten cards, 20 seconds each. Drugs shown are examples, not a full list of options.</p></section>
+<section class="game" id="tt-names" data-bucket><h3>Name decoder</h3><p class="how">Drug names carry their class in the suffix: -mab antibodies, -tinib kinase inhibitors, -parib PARP inhibitors, -ciclib CDK4/6 inhibitors, -zomib proteasome inhibitors. Conjugates add the payload's name (vedotin, deruxtecan, govitecan).</p></section>
+<section class="game" id="tt-tox" data-mcq><h3>Side-effect sleuth</h3><p class="how">Targeted drugs have toxicities that follow from their target. Which drug is behind each problem? 20 seconds each.</p></section>
+</div>
+</section>
+
+<!-- =================== MODULE 5: IMMUNOTHERAPY =================== -->
+<section class="module" id="immunotherapy">
+<div class="wrap intro">
+  <div>
+    <h2>Immunotherapy</h2>
+    <p><strong>Immunotherapy</strong> turns the patient's own immune system against the cancer. <strong>Immune checkpoint inhibitors</strong> are antibodies that block the brakes T cells carry, such as PD-1, its partner PD-L1 on tumour cells, and CTLA-4, so that T cells which already recognise the tumour can attack it.</p>
+    <p><strong>Cellular therapies</strong> engineer or expand T cells: CAR-T cells for blood cancers, and tumour-infiltrating lymphocytes (TIL) for melanoma. <strong>Bispecific T-cell engagers</strong> link a T cell to a tumour cell. The toxicities are immune too. Immune-related adverse events (irAEs) can affect any organ at any time; CAR-T and bispecifics cause cytokine release syndrome (CRS) and neurotoxicity (ICANS).</p>
+    <div class="facts">
+      <div><b>PD-1 · PD-L1 · CTLA-4</b><span>the main checkpoint targets</span></div>
+      <div><b>Any organ</b><span>can be hit by irAEs, even months after the last dose</span></div>
+      <div><b>CRS · ICANS</b><span>signature toxicities of T-cell engaging therapies</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="A T cell meets a tumour cell: the T-cell receptor recognises antigen on MHC, while PD-1 on the T cell binds PD-L1 on the tumour cell to switch the T cell off, and a checkpoint inhibitor antibody blocks that interaction">
+    <circle cx="120" cy="170" r="100" fill="#9fb0e8"/><circle cx="110" cy="170" r="40" fill="#2f58e0"/>
+    <path d="M400 70C470 80 500 140 490 190C480 250 430 290 380 280C330 270 300 230 300 175C300 110 340 62 400 70Z" fill="#ff6b5b"/>
+    <circle cx="410" cy="175" r="34" fill="#c2453a"/>
+    <rect x="214" y="96" width="34" height="14" rx="5" fill="#e9eefc"/><rect x="262" y="96" width="34" height="14" rx="5" fill="#ffd400"/>
+    <rect x="214" y="214" width="34" height="14" rx="5" fill="#e9eefc"/><rect x="262" y="214" width="34" height="14" rx="5" fill="#e9eefc"/>
+    <g stroke="#5ef0a8" stroke-width="7" stroke-linecap="round" fill="none"><path d="M255 290L255 262M255 262L238 238M255 262L272 238"/></g>
+    <g font-size="12" fill="#fff">
+      <text x="72" y="174" font-weight="700">T cell</text>
+      <text x="376" y="180" font-weight="700">Tumour cell</text>
+      <text x="196" y="84">TCR</text><text x="258" y="70">Antigen on MHC</text>
+      <text x="190" y="206">PD-1</text><text x="270" y="206">PD-L1</text>
+      <text x="280" y="296" fill="#5ef0a8" font-weight="700">Anti-PD-1 / PD-L1</text><text x="280" y="312" fill="#5ef0a8">antibody releases the brake</text>
+      <text x="6" y="306" fill="#c9d6ff">CTLA-4 acts earlier, when</text><text x="6" y="322" fill="#c9d6ff">T cells are primed in lymph nodes</text>
+    </g>
+  </svg>
+</div>
+<nav class="wrap cabs three" aria-label="Immunotherapy games">
+  <a class="cab" href="#io-targets" data-v="io-targets"><b class="px">Target sort</b><span>Match each agent to what it binds</span><em data-hs="io-targets"></em></a>
+  <a class="cab" href="#io-irae" data-v="io-irae"><b class="px">Toxicity manager</b><span>Manage irAEs, CRS and ICANS</span><em data-hs="io-irae"></em></a>
+  <a class="cab" href="#io-quickfire" data-v="io-quickfire"><b class="px">Immuno quickfire</b><span>Biomarkers, mechanisms and cell therapy</span><em data-hs="io-quickfire"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="io-targets" data-bucket><h3>Target sort</h3><p class="how">Checkpoint inhibitors, CAR-T products and bispecific antibodies, each shown with its type. Name the molecule it targets.</p></section>
+<section class="game" id="io-irae" data-mcq><h3>Toxicity manager</h3><p class="how">Choose the best next step. Ten cases, 25 seconds each. Doses follow common guideline principles; local protocols and specialist advice apply.</p></section>
+<section class="game" id="io-quickfire" data-mcq><h3>Immuno quickfire</h3><p class="how">Ten questions, 15 seconds each.</p></section>
+</div>
+</section>
+
+<!-- =================== MODULE 6: STAGING =================== -->
+<section class="module" id="staging">
+<div class="wrap intro">
+  <div>
+    <h2>Staging</h2>
+    <p><strong>Staging</strong> describes how far a cancer has spread. It sets prognosis, guides treatment and lets results be compared across centres and trials. Most solid tumours use the <strong>TNM system</strong> maintained by the AJCC and UICC: <strong>T</strong> for the primary tumour's size or depth of invasion, <strong>N</strong> for regional lymph nodes, and <strong>M</strong> for distant metastasis. These combine into stage groups 0 to IV, sometimes with grade or markers added.</p>
+    <p>Prefixes record when and how the stage was set (clinical, pathological, after treatment). Some cancers have their own systems: Lugano (modified Ann Arbor) for lymphoma and FIGO for gynaecological cancers. <strong>Grade</strong> (how abnormal cells look) and <strong>performance status</strong> (how well the patient functions) are separate from stage, but both shape treatment.</p>
+    <div class="facts">
+      <div><b>T · N · M</b><span>tumour, nodes, metastasis</span></div>
+      <div><b>0 to IV</b><span>stage groups; M1 is usually stage IV</span></div>
+      <div><b>ECOG 0–4</b><span>performance status (5 = dead)</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="TNM diagram: a primary tumour invading the layers of an organ wall (T), spreading through lymphatics to regional lymph nodes (N), and through the bloodstream to the liver (M)">
+    <rect x="10" y="40" width="220" height="30" fill="#ffc9a8"/><rect x="10" y="70" width="220" height="34" fill="#f4b08c"/><rect x="10" y="104" width="220" height="48" fill="#c97a5a"/><rect x="10" y="152" width="220" height="22" fill="#e9eefc"/>
+    <path d="M60 40C70 20 130 20 140 40L150 120C130 140 80 140 70 120Z" fill="#ff6b5b" stroke="#fff" stroke-width="2"/>
+    <g font-size="11" fill="#0a1d6e"><text x="150" y="58">mucosa</text><text x="150" y="92">submucosa</text><text x="160" y="132" fill="#fff">muscle</text><text x="150" y="167">serosa</text></g>
+    <path d="M150 110C220 110 240 150 280 160" stroke="#9fb0e8" stroke-width="3" fill="none"/>
+    <g fill="#ffd400" stroke="#fff" stroke-width="2"><ellipse cx="290" cy="164" rx="14" ry="10"/><ellipse cx="330" cy="186" rx="14" ry="10"/><ellipse cx="300" cy="212" rx="14" ry="10"/></g>
+    <path d="M110 150C150 260 300 300 380 260" stroke="#ff6b5b" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+    <path d="M370 240C380 200 470 190 500 220C515 250 490 290 440 292C395 294 365 275 370 240Z" fill="#a8553b"/>
+    <g fill="#ff6b5b"><circle cx="420" cy="245" r="7"/><circle cx="455" cy="262" r="6"/><circle cx="440" cy="228" r="5"/></g>
+    <g font-family="'Press Start 2P',monospace" font-size="20" fill="#ffd400"><text x="88" y="200">T</text><text x="350" y="170">N</text><text x="470" y="200">M</text></g>
+    <g font-size="12" fill="#fff">
+      <text x="10" y="222">Size and depth of invasion</text>
+      <text x="250" y="130">Regional lymph nodes</text>
+      <text x="396" y="314">Distant metastasis</text>
+      <text x="10" y="330" fill="#c9d6ff">Stage group (0–IV) combines T, N and M</text>
+    </g>
+  </svg>
+</div>
+<nav class="wrap cabs" aria-label="Staging games">
+  <a class="cab" href="#st-tnm" data-v="st-tnm"><b class="px">TNM sorter</b><span>Is the finding T, N, M, or none?</span><em data-hs="st-tnm"></em></a>
+  <a class="cab" href="#st-prefix" data-v="st-prefix"><b class="px">Prefix decoder</b><span>c, p, yc, yp, r or a?</span><em data-hs="st-prefix"></em></a>
+  <a class="cab" href="#st-ecog" data-v="st-ecog"><b class="px">Performance status</b><span>Score the ECOG from the story</span><em data-hs="st-ecog"></em></a>
+  <a class="cab" href="#st-quickfire" data-v="st-quickfire"><b class="px">Staging quickfire</b><span>Systems, terms and principles</span><em data-hs="st-quickfire"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="st-tnm" data-bucket><h3>TNM sorter</h3><p class="how">Which TNM category does each finding feed into? Choose "None" for features that are recorded but are not T, N or M.</p></section>
+<section class="game" id="st-prefix" data-bucket><h3>Prefix decoder</h3><p class="how">c = clinical (before treatment) · p = pathological (from the resected specimen) · y = after neoadjuvant therapy (yc or yp) · r = recurrence · a = at autopsy</p></section>
+<section class="game" id="st-ecog" data-bucket><h3>Performance status</h3><p class="how">ECOG 0 fully active · 1 restricted in strenuous activity but ambulatory and able to do light work · 2 ambulatory and self-caring, unable to work, up more than half the day · 3 limited self-care, in bed or chair more than half the day · 4 completely disabled</p></section>
+<section class="game" id="st-quickfire" data-mcq><h3>Staging quickfire</h3><p class="how">Ten questions, 15 seconds each.</p></section>
+</div>
+</section>
+
+<!-- =================== MODULE 7: ONCOLOGIC EMERGENCIES =================== -->
+<style>
+.board{display:grid;gap:8px}
+.board div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 14px;border-left:6px solid var(--oar)}
+.board b{font-size:15px}
+.board span{font-size:14px;color:var(--acc);font-weight:700}
+.board small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+@media(max-width:480px){.board div{grid-template-columns:1fr}}
+</style>
+<section class="module" id="emergencies">
+<div class="wrap intro">
+  <div>
+    <h2>Oncologic emergencies</h2>
+    <p><strong>Oncologic emergencies</strong> are complications of cancer or its treatment that threaten life or function within hours to days. They may be how a cancer first shows itself. Fast recognition and a correct first move change outcomes.</p>
+    <p>They fall into three groups. <strong>Metabolic:</strong> tumour lysis syndrome, hypercalcaemia, SIADH. <strong>Haematologic:</strong> febrile neutropenia, leukostasis, hyperviscosity, DIC. <strong>Structural:</strong> spinal cord compression, superior vena cava syndrome, cardiac tamponade, raised intracranial pressure.</p>
+    <div class="facts">
+      <div><b>≤ 60 min</b><span>to IV antibiotics in febrile neutropenia</span></div>
+      <div><b>≥ 38.3 °C</b><span>single reading (or ≥ 38.0 °C over an hour) counts as fever</span></div>
+      <div><b>ANC &lt; 0.5</b><span>×10⁹/L, or expected to fall below it within 48 h</span></div>
+    </div>
+  </div>
+  <div class="board" role="img" aria-label="Triage board of five emergencies and the first action for each">
+    <div><b>Fever with ANC &lt; 0.5<small>Day 10 after chemotherapy</small></b><span>Cultures, then IV anti-pseudomonal antibiotic within 60 min</span></div>
+    <div><b>Back pain and leg weakness<small>Known metastatic cancer</small></b><span>Dexamethasone and urgent whole-spine MRI</span></div>
+    <div><b>Bleeding, low fibrinogen<small>Abnormal promyelocytes on smear</small></b><span>Start ATRA at first suspicion of APL</span></div>
+    <div><b>Bulky lymphoma, starting therapy<small>High tumour lysis risk</small></b><span>Hydrate; rasburicase or allopurinol first</span></div>
+    <div><b>Confusion, calcium 3.6 mmol/L<small>Bone metastases</small></b><span>IV saline, then zoledronic acid</span></div>
+  </div>
+</div>
+<nav class="wrap cabs three" aria-label="Oncologic emergency games">
+  <a class="cab" href="#em-spot" data-v="em-spot"><b class="px">Spot the emergency</b><span>Name it from the bedside story</span><em data-hs="em-spot"></em></a>
+  <a class="cab" href="#em-first" data-v="em-first"><b class="px">First move</b><span>Choose the action that matters most</span><em data-hs="em-first"></em></a>
+  <a class="cab" href="#em-labs" data-v="em-labs"><b class="px">Lab detective</b><span>Read the pattern in the bloods</span><em data-hs="em-labs"></em></a>
+</nav>
+<div class="wrap">
+<section class="game" id="em-spot" data-mcq><h3>Spot the emergency</h3><p class="how">Ten bedside vignettes, 15 seconds each. Speed counts.</p></section>
+<section class="game" id="em-first" data-mcq><h3>First move</h3><p class="how">The diagnosis is given. Choose the best first action. 25 seconds each. Follow local protocols in practice.</p></section>
+<section class="game" id="em-labs" data-bucket><h3>Lab detective</h3><p class="how">Each card gives a lab pattern and a little context. Name the emergency.</p></section>
+</div>
+</section>
+
 <style>
 .soon{padding:30px 20px 6px}
 .soon h2{font-size:13px;color:var(--acc)}
@@ -357,15 +536,16 @@ footer a{color:var(--ink)}
 <section class="wrap soon">
   <h2>Next modules</h2>
   <div class="slots">
-    <div><b>Targeted therapy</b>Biomarkers and pathways</div>
-    <div><b>Immunotherapy</b>Checkpoints and immune-related adverse events</div>
-    <div><b>Staging</b>TNM practice cases</div>
-    <div><b>Oncologic emergencies</b>Triage under time pressure</div>
+    <div><b>Surgical oncology</b>Margins, nodes and when to operate</div>
+    <div><b>Supportive care</b>Nausea, pain, growth factors</div>
+    <div><b>Clinical trials</b>Phases, endpoints and response criteria</div>
+    <div><b>Survivorship</b>Late effects and follow-up</div>
   </div>
 </section>
+
 <footer class="wrap">
-  <p>For education only. Dose curves, radiobiology and drug facts are simplified and are not for treatment planning or clinical decisions. NCCN scenarios in the games are invented for practice. This resource is not affiliated with or endorsed by the National Comprehensive Cancer Network; NCCN and NCCN Guidelines are trademarks of NCCN. Always check the current guidelines at <a href="https://www.nccn.org/guidelines">nccn.org/guidelines</a>.</p>
-  <p>High scores are kept in this browser only. Made by the Shaw Lab, Moffitt Cancer Center · <a href="https://github.com/Shawlab-Moffitt/oncotreatment-education">Source on GitHub</a></p>
+  <p>For education only. Dose curves, radiobiology, drug facts and management steps are simplified and are not for treatment planning or clinical decisions. Drug approvals and guidelines change; check current labels and protocols. NCCN scenarios in the games are invented for practice. This resource is not affiliated with or endorsed by the National Comprehensive Cancer Network; NCCN and NCCN Guidelines are trademarks of NCCN. Always check the current guidelines at <a href="https://www.nccn.org/guidelines">nccn.org/guidelines</a>.</p>
+  <p>High scores are kept in this browser only. Made by the Shaw Lab, Moffitt Cancer Center · <a href="https://github.com/Shawlab-Moffitt/OncotreatmentEdu">Source on GitHub</a></p>
 </footer>
 
 <script>
@@ -382,7 +562,7 @@ function saveBest(k,v){if(!(v>(best[k]||0)))return;best[k]=v;try{localStorage.se
 function showBest(){document.querySelectorAll('[data-hs]').forEach(e=>{const v=best[e.dataset.hs];e.textContent=v?'Best '+v:''})}
 
 /* ---------- routing ---------- */
-const MODS={radiation:['beam-lab','modality-match','fraction-frenzy','quickfire'],chemotherapy:['class-sort','tox-detective','cell-cycle'],nccn:['nccn-categories','nccn-preference','nccn-navigator']};
+const MODS={radiation:['beam-lab','modality-match','fraction-frenzy','quickfire'],chemotherapy:['class-sort','tox-detective','cell-cycle'],nccn:['nccn-categories','nccn-preference','nccn-navigator'],targeted:['tt-biomarker','tt-names','tt-tox'],immunotherapy:['io-targets','io-irae','io-quickfire'],staging:['st-tnm','st-prefix','st-ecog','st-quickfire'],emergencies:['em-spot','em-first','em-labs']};
 function route(){let h=location.hash.slice(1),m=Object.keys(MODS).find(k=>k===h||MODS[k].includes(h))||'radiation',g=MODS[m].includes(h)?h:MODS[m][0];
   for(const k in MODS){$(k).classList.toggle('show',k===m);for(const id of MODS[k])$(id).classList.toggle('show',id===g)}
   document.querySelectorAll('.mods a').forEach(a=>a.setAttribute('aria-current',a.dataset.m===m));
@@ -686,6 +866,192 @@ const NQ=[
  ['What does "category 2B" mean?',['Lower-level evidence; the panel agrees, but not uniformly (50% to under 85%)','High-level evidence with uniform consensus','Major panel disagreement','Experimental and not recommended'],'2B options are still recommendations; agreement is simply less uniform.'],
  ['In which digital format can clinicians now ask an AI chat questions that are answered from NCCN Guidelines content?',['NCCN Guidelines Navigator','NCCN Evidence Blocks','NCCN Annual Report','NCCN Templates'],'NCCN added an AI chat to the Guidelines Navigator in December 2026, built on structured guideline data.']];
 
+
+/* =================== TARGETED THERAPY =================== */
+/* [tumour and alteration, drug, note] */
+const TG=[
+ ['HER2-amplified breast cancer','Trastuzumab','Anti-HER2 antibody, often paired with pertuzumab and chemotherapy. Its cardiac dysfunction is usually reversible and not cumulative.'],
+ ['EGFR exon 19 deletion or L858R non-small cell lung cancer','Osimertinib','Third-generation EGFR inhibitor that also covers the T790M resistance mutation and reaches the brain.'],
+ ['ALK-rearranged non-small cell lung cancer','Alectinib','ALK inhibitor with good CNS activity; lorlatinib and brigatinib are others.'],
+ ['BRAF V600E-mutant melanoma','Dabrafenib + trametinib','BRAF plus MEK inhibition. Adding the MEK inhibitor lowers the skin squamous cancers seen with BRAF inhibitors alone.'],
+ ['KRAS G12C-mutant non-small cell lung cancer','Sotorasib','Covalently locks KRAS G12C in its inactive state; adagrasib works the same way.'],
+ ['BCR-ABL1-positive chronic myeloid leukaemia','Imatinib','The first tyrosine kinase inhibitor, which changed CML into a chronic disease. Dasatinib and nilotinib are second generation.'],
+ ['BRCA1/2-mutated ovarian, breast, prostate or pancreatic cancer','Olaparib','PARP inhibitor exploiting synthetic lethality with defective homologous recombination repair.'],
+ ['NTRK gene fusion in any solid tumour','Larotrectinib','A tumour-agnostic approval: chosen by the fusion, not by where the tumour arose.'],
+ ['HR-positive, HER2-negative advanced breast cancer, with endocrine therapy','Palbociclib','CDK4/6 inhibitor that holds cells in G1; ribociclib and abemaciclib are the others.'],
+ ['PIK3CA-mutant HR-positive breast cancer','Alpelisib','PI3K-alpha inhibitor given with fulvestrant.'],
+ ['FLT3-mutated acute myeloid leukaemia, at diagnosis','Midostaurin','Added to intensive induction chemotherapy; gilteritinib is used in relapse.'],
+ ['IDH1-mutated AML or cholangiocarcinoma','Ivosidenib','Blocks production of the oncometabolite 2-hydroxyglutarate. Watch for differentiation syndrome in AML.'],
+ ['RET fusion-positive lung or thyroid cancer','Selpercatinib','Selective RET inhibitor; hypertension and liver enzyme rises are common.'],
+ ['MET exon 14 skipping non-small cell lung cancer','Capmatinib','MET inhibitor; peripheral oedema is common. Tepotinib is an alternative.'],
+ ['CD20-positive B-cell lymphoma','Rituximab','Anti-CD20 antibody. Screen for hepatitis B first, because it can reactivate.'],
+ ['Chronic lymphocytic leukaemia (B-cell receptor signalling via BTK)','Ibrutinib','First BTK inhibitor; acalabrutinib and zanubrutinib are more selective.'],
+ ['Triple-negative breast cancer (antibody target: TROP2)','Sacituzumab govitecan','Antibody–drug conjugate carrying SN-38, the active metabolite of irinotecan.'],
+ ['Urothelial cancer (antibody target: Nectin-4)','Enfortumab vedotin','Antibody–drug conjugate with a microtubule-disrupting MMAE payload.'],
+ ['Any tumour type where angiogenesis is targeted (target: VEGF-A)','Bevacizumab','Anti-VEGF antibody with no predictive biomarker; often combined with chemotherapy in colorectal, lung and ovarian cancer.']];
+const TN=[
+ ['Trastuzumab','Monoclonal antibody','-zumab: humanised antibody (anti-HER2).'],
+ ['Cetuximab','Monoclonal antibody','-ximab: chimeric antibody (anti-EGFR); in colorectal cancer it is used only for RAS wild-type tumours.'],
+ ['Bevacizumab','Monoclonal antibody','-zumab: humanised anti-VEGF antibody.'],
+ ['Pertuzumab','Monoclonal antibody','Humanised anti-HER2 antibody that blocks HER2 pairing with other HER receptors.'],
+ ['Panitumumab','Monoclonal antibody','-umab: fully human anti-EGFR antibody.'],
+ ['Osimertinib','Kinase inhibitor','-tinib: tyrosine kinase inhibitor (EGFR).'],
+ ['Imatinib','Kinase inhibitor','-tinib: inhibits BCR-ABL, KIT and PDGFR.'],
+ ['Lorlatinib','Kinase inhibitor','-tinib: third-generation ALK/ROS1 inhibitor.'],
+ ['Ibrutinib','Kinase inhibitor','-tinib: Bruton tyrosine kinase inhibitor.'],
+ ['Cabozantinib','Kinase inhibitor','-tinib: multikinase inhibitor (MET, VEGFR, AXL).'],
+ ['Olaparib','PARP inhibitor','-parib: PARP inhibitor.'],
+ ['Niraparib','PARP inhibitor','-parib: PARP inhibitor, used as ovarian cancer maintenance.'],
+ ['Talazoparib','PARP inhibitor','-parib: strong PARP "trapper".'],
+ ['Palbociclib','CDK4/6 inhibitor','-ciclib: cyclin-dependent kinase 4/6 inhibitor.'],
+ ['Abemaciclib','CDK4/6 inhibitor','-ciclib: dosed continuously; diarrhoea is common.'],
+ ['Ribociclib','CDK4/6 inhibitor','-ciclib: needs ECG monitoring for QT prolongation.'],
+ ['Bortezomib','Proteasome inhibitor','-zomib: proteasome inhibitor for myeloma; peripheral neuropathy (less when given subcutaneously).'],
+ ['Carfilzomib','Proteasome inhibitor','-zomib: irreversible proteasome inhibitor; watch for cardiac toxicity.'],
+ ['Trastuzumab deruxtecan','Antibody–drug conjugate','An anti-HER2 antibody plus a topoisomerase I inhibitor payload (deruxtecan).'],
+ ['Sacituzumab govitecan','Antibody–drug conjugate','An anti-TROP2 antibody plus SN-38 (govitecan).'],
+ ['Enfortumab vedotin','Antibody–drug conjugate','An anti-Nectin-4 antibody plus MMAE (vedotin).'],
+ ['Blinatumomab','Bispecific antibody','Binds CD19 on B cells and CD3 on T cells.'],
+ ['Teclistamab','Bispecific antibody','Binds BCMA on myeloma cells and CD3 on T cells.']];
+const TT=[
+ ['Acneiform rash on the face and upper trunk; its severity loosely tracks benefit.','Cetuximab','EGFR inhibition in the skin. Treat early with doxycycline or minocycline and topical steroids.'],
+ ['New hypertension and proteinuria, then a surgical wound that will not heal.','Bevacizumab','Anti-VEGF effects; stop it well before and after surgery. GI perforation and bleeding are rarer risks.'],
+ ['Dry cough and ground-glass opacities on an antibody–drug conjugate for HER2-low breast cancer.','Trastuzumab deruxtecan','Interstitial lung disease is the key risk: hold the drug and give steroids; stop permanently if grade 2 or higher.'],
+ ['Ejection fraction falls on HER2 therapy, then recovers after a pause.','Trastuzumab','Trastuzumab cardiotoxicity is usually reversible and not dose-cumulative, unlike anthracycline damage.'],
+ ['Palpitations: new atrial fibrillation on a tablet for CLL.','Ibrutinib','BTK inhibitors raise the risk of atrial fibrillation, bleeding and hypertension.'],
+ ['Blood glucose climbs to 300 mg/dL two weeks into a breast cancer tablet.','Alpelisib','PI3K is part of insulin signalling. Check glucose before and during treatment; metformin is the usual first agent.'],
+ ['Rising cholesterol and triglycerides, plus mood and cognitive changes, on an ALK inhibitor.','Lorlatinib','Monitor lipids and start a statin when needed; CNS effects often respond to dose reduction.'],
+ ['Recurrent high fevers with chills on a melanoma combination.','Dabrafenib + trametinib','Pyrexia syndrome: hold both drugs, restart when settled.'],
+ ['Periorbital oedema and muscle cramps in chronic myeloid leukaemia.','Imatinib','Fluid retention is typical of imatinib.'],
+ ['Anaemia building over months, later a myelodysplastic syndrome.','Olaparib','PARP inhibitors cause anaemia and carry a small risk of MDS/AML.'],
+ ['QT prolongation on ECG with a CDK4/6 inhibitor.','Ribociclib','Ribociclib needs ECG monitoring; palbociclib\'s main toxicity is neutropenia.'],
+ ['Sensory neuropathy and a blistering rash during urothelial cancer treatment.','Enfortumab vedotin','The MMAE payload causes neuropathy; skin reactions can rarely be severe (SJS/TEN). Hyperglycaemia also occurs.'],
+ ['Liver enzymes rise and diarrhoea develops on a KRAS G12C inhibitor.','Sotorasib','Hepatotoxicity is more likely if a checkpoint inhibitor was given recently.']];
+
+/* =================== IMMUNOTHERAPY =================== */
+const IT=[
+ ['Pembrolizumab','PD-1','Checkpoint inhibitor antibody'],['Nivolumab','PD-1','Checkpoint inhibitor antibody'],['Cemiplimab','PD-1','Checkpoint inhibitor antibody'],['Dostarlimab','PD-1','Checkpoint inhibitor antibody'],
+ ['Atezolizumab','PD-L1','Checkpoint inhibitor antibody'],['Durvalumab','PD-L1','Checkpoint inhibitor antibody'],['Avelumab','PD-L1','Checkpoint inhibitor antibody'],
+ ['Ipilimumab','CTLA-4','Checkpoint inhibitor antibody'],['Tremelimumab','CTLA-4','Checkpoint inhibitor antibody'],
+ ['Relatlimab','LAG-3','Checkpoint inhibitor antibody, combined with nivolumab'],
+ ['Tisagenlecleucel','CD19','CAR-T cell therapy'],['Axicabtagene ciloleucel','CD19','CAR-T cell therapy'],['Blinatumomab','CD19','Bispecific T-cell engager (with CD3)'],
+ ['Idecabtagene vicleucel','BCMA','CAR-T cell therapy'],['Ciltacabtagene autoleucel','BCMA','CAR-T cell therapy'],['Teclistamab','BCMA','Bispecific T-cell engager (with CD3)'],
+ ['Tarlatamab','DLL3','Bispecific T-cell engager (with CD3), for small-cell lung cancer'],
+ ['Glofitamab','CD20','Bispecific T-cell engager (with CD3)'],['Epcoritamab','CD20','Bispecific T-cell engager (with CD3)']];
+const ITW={'PD-1':'PD-1 sits on T cells. Blocking it stops tumour PD-L1 from switching them off.','PD-L1':'PD-L1 is the ligand on tumour and immune cells; blocking it leaves the PD-1/PD-L2 interaction intact.','CTLA-4':'CTLA-4 dampens T-cell priming. Blocking it brings more and more frequent severe irAEs, especially colitis and hypophysitis.','LAG-3':'LAG-3 is another inhibitory receptor on exhausted T cells.','CD19':'CD19 is on almost all B cells, so B-cell aplasia and low immunoglobulins follow.','BCMA':'BCMA (B-cell maturation antigen) is on plasma cells; these agents treat myeloma.','DLL3':'DLL3 is expressed on the surface of most small-cell lung cancers.','CD20':'CD20 is the B-cell antigen also targeted by rituximab.'};
+const IR=[
+ ['Grade 2 colitis (4–6 stools a day above baseline) on nivolumab.',['Hold the checkpoint inhibitor, exclude infection, and start prednisone about 1 mg/kg/day if it persists','Continue treatment and add loperamide only','Stop permanently and start infliximab at once','Treat as C. difficile and continue the checkpoint inhibitor'],'Grade 2 irAEs: hold therapy and give steroids; most patients can restart once symptoms settle to grade 1 or less and steroids are tapered.'],
+ ['Grade 3 colitis still active after 3 days of IV methylprednisolone.',['Add infliximab (or vedolizumab)','Double the steroid dose and wait a week','Restart the checkpoint inhibitor','Start mycophenolate first'],'Steroid-refractory colitis needs a second immunosuppressant within days. Infliximab or vedolizumab are standard.'],
+ ['Fatigue, TSH 40 mIU/L, low free T4 on pembrolizumab.',['Start levothyroxine; the checkpoint inhibitor can usually continue','High-dose prednisone','Stop pembrolizumab permanently','Radioactive iodine'],'Thyroid irAEs are managed with hormone replacement; steroids are not needed. The damage is usually permanent.'],
+ ['Headache and fatigue, with low cortisol and low ACTH, after ipilimumab.',['Hypophysitis: replace glucocorticoid (before any thyroid hormone) and image the pituitary','Start levothyroxine first','Lumbar puncture for meningitis only','Observe; it resolves alone'],'Giving thyroid hormone before cortisol can precipitate adrenal crisis. Hypophysitis is much more common with CTLA-4 blockade.'],
+ ['Chest pain, rising troponin and new conduction delay two weeks after starting nivolumab plus ipilimumab.',['Suspected myocarditis: stop both drugs, admit, give high-dose IV methylprednisolone and involve cardiology','Hold one cycle and recheck troponin next week','Start aspirin and continue','Reduce the ipilimumab dose'],'ICI myocarditis is rare but has high mortality. It is often early and can occur alongside myositis and myasthenia.'],
+ ['Grade 3 hepatitis (ALT over 5× normal) not improving on steroids.',['Add mycophenolate; avoid infliximab','Add infliximab','Stop steroids','Continue the checkpoint inhibitor'],'Infliximab is itself hepatotoxic, so mycophenolate is preferred in steroid-refractory hepatitis.'],
+ ['Polyuria, glucose 520 mg/dL and ketones: new type 1 diabetes on a PD-1 inhibitor.',['Treat diabetic ketoacidosis with insulin; steroids do not help','High-dose prednisone','Metformin and review in a week','Stop insulin once glucose normalises'],'ICI diabetes destroys beta cells; insulin is lifelong.'],
+ ['Grade 1 rash covering under 10% of body surface area.',['Continue therapy; topical steroid and emollients','Stop permanently','Oral prednisone 2 mg/kg','Skin biopsy before any treatment'],'Most grade 1 irAEs are managed without interrupting treatment.'],
+ ['Fever 39.5 °C and hypotension needing fluids, day 3 after CD19 CAR-T.',['Cytokine release syndrome: give tocilizumab, adding steroids if it does not respond','Broad-spectrum antibiotics only','Start chemotherapy','Wait 24 hours before acting'],'Give antibiotics too, because sepsis can look identical. CRS is graded by fever, blood pressure and oxygen need (ASTCT).'],
+ ['Confusion and word-finding difficulty on day 6 after CAR-T, no fever.',['ICANS: give corticosteroids (dexamethasone), with neurology input and seizure precautions','Tocilizumab alone','Observe without treatment','Immediate repeat CAR-T dose'],'Tocilizumab treats CRS but does not cross the blood–brain barrier well; steroids are the mainstay for ICANS.'],
+ ['New cough and hypoxia; CT shows grade 2 pneumonitis on durvalumab.',['Hold the drug, exclude infection, prednisone 1–2 mg/kg/day','Continue and give inhaled bronchodilators','Antibiotics only','Restart at a lower dose'],'Grade 3–4 pneumonitis needs admission and usually permanent discontinuation.'],
+ ['First scan after pembrolizumab shows growth, but the patient feels better and is stable.',['Consider pseudoprogression: continue if clinically stable and confirm with a scan in 4–8 weeks','Stop at once and switch therapy','Start steroids','Add ipilimumab'],'Immune infiltrates can enlarge lesions at first. iRECIST asks for a confirmatory scan before calling progression.']];
+const IQ=[
+ ['PD-L1 tumour proportion score (TPS) is…',['The percentage of viable tumour cells with membrane PD-L1 staining','The number of mutations per megabase','The ratio of T cells to tumour cells','A blood test for PD-1'],'The combined positive score (CPS) also counts PD-L1-positive immune cells.'],
+ ['Which biomarker supports PD-1 blockade in any solid tumour type?',['MSI-high / mismatch-repair deficiency','HER2 amplification','EGFR mutation','ER positivity'],'Mismatch-repair-deficient tumours carry many mutations and neoantigens.'],
+ ['Tumour mutational burden is usually called "high" at…',['≥ 10 mutations per megabase','≥ 1 mutation per megabase','≥ 100 mutations per gene','Any detectable mutation'],'TMB-high (≥10 mut/Mb) is a tumour-agnostic indication for pembrolizumab.'],
+ ['CTLA-4 blockade mainly acts…',['During T-cell priming in lymph nodes','Only inside the tumour','On B cells','On tumour DNA'],'PD-1 blockade acts mostly later, in the tumour.'],
+ ['Before CAR-T infusion, patients usually receive…',['Lymphodepleting chemotherapy, typically fludarabine and cyclophosphamide','Radiotherapy to all disease','High-dose steroids','A checkpoint inhibitor'],'Lymphodepletion makes room for the CAR-T cells to expand.'],
+ ['Approved CAR-T products are made from…',["The patient's own T cells, genetically engineered","Donor B cells","Tumour cells","Cord blood stem cells"],'They are autologous: collected by apheresis, engineered, expanded and reinfused.'],
+ ['Bispecific T-cell engagers work by…',['Binding CD3 on a T cell and an antigen on the tumour, bridging them','Delivering a chemotherapy payload','Blocking PD-1','Making new antibodies in the patient'],'No engineered cells are needed; they are off-the-shelf drugs.'],
+ ['Compared with nivolumab alone, nivolumab plus ipilimumab…',['Raises the rate of severe immune-related adverse events','Removes the risk of colitis','Needs no monitoring','Works only in blood cancers'],'Grade 3–4 irAEs are several times more frequent with the combination.'],
+ ['Endocrine irAEs such as hypothyroidism are usually…',['Permanent, needing lifelong hormone replacement','Cured by steroids','Seen only with chemotherapy','A reason to stop immunotherapy forever'],'Unlike most irAEs, endocrinopathies rarely recover.'],
+ ['When can immune-related adverse events appear?',['At any time, even months after the last dose','Only during the first infusion','Only after a year','Never after stopping'],'Always ask about prior immunotherapy when a patient presents with new organ inflammation.'],
+ ['Lifileucel is…',["Tumour-infiltrating lymphocytes grown from the patient's own tumour, for advanced melanoma","A PD-L1 antibody","A cancer vaccine for cervical cancer","A CAR-T against CD19"],'TIL therapy: harvest, expand, lymphodeplete, reinfuse with IL-2.'],
+ ['Intravesical BCG for bladder cancer is…',['An immunotherapy instilled into the bladder for non-muscle-invasive disease','A chemotherapy','A targeted kinase inhibitor','A radiopharmaceutical'],'It provokes a local immune response that lowers recurrence and progression.']];
+
+/* =================== STAGING =================== */
+const STT=[
+ ['Tumour 3.2 cm across','T','Size drives T in many cancers (e.g. breast, lung).'],
+ ['Tumour grows through the bowel wall into an adjacent organ','T','Depth of invasion drives T in hollow organs (T4b).'],
+ ['Carcinoma in situ, with no invasion through the basement membrane','T','Recorded as Tis; usually stage 0.'],
+ ['Primary tumour cannot be assessed','T','Recorded as TX.'],
+ ['Cancer in four regional lymph nodes','N','N reflects the number or location of involved regional nodes.'],
+ ['A 1.5 mm deposit in a sentinel lymph node','N','A micrometastasis (over 0.2 mm, up to 2 mm) is recorded as N1mi in breast cancer.'],
+ ['Liver metastases','M','Distant organ spread is M1.'],
+ ['Malignant pleural effusion in lung cancer','M','In lung cancer a malignant pleural effusion counts as M1a.'],
+ ['Cancer in a distant, non-regional lymph node','M','Non-regional nodes count as distant metastasis.'],
+ ['Histologic grade 3','None','Grade is separate from TNM, though some stage groups (e.g. breast prognostic stage) add it.'],
+ ['Perineural invasion','None','A prognostic feature recorded in the pathology report, not a TNM category.'],
+ ['Raised AFP and hCG in testicular cancer','None','Testicular cancer adds a separate S (serum marker) category.'],
+ ['Lymphovascular invasion','None','Recorded as L1/V1 descriptors; it does not change T, N or M.']];
+const STP=[
+ ['Staged from examination, imaging and biopsy before any treatment','c','Clinical stage (cTNM) guides the first treatment decision and is never changed afterwards.'],
+ ['Staged from the resected specimen in a patient who went straight to surgery','p','Pathological stage (pTNM) adds what was found at surgery.'],
+ ['Staged from the resection specimen after neoadjuvant chemoradiation','yp','The y prefix marks staging after neoadjuvant therapy.'],
+ ['No residual tumour in the specimen after neoadjuvant therapy','yp','Written ypT0 N0: a pathological complete response.'],
+ ['Restaging scans after neoadjuvant chemotherapy, before surgery','yc','Clinical staging after neoadjuvant therapy uses yc.'],
+ ['Tumour returns three years after treatment and is restaged','r','The r prefix marks recurrence (rcTNM or rpTNM).'],
+ ['Cancer first found at autopsy','a','Autopsy staging uses the a prefix.'],
+ ['Sentinel node biopsy result added to staging at the time of resection','p','Nodal findings from surgery are part of pathological staging.']];
+const STE=[
+ ['Works full-time as a nurse and runs at weekends, with no symptoms','0','Fully active, no restrictions.'],
+ ['Office job continues, but she has given up tennis because of fatigue','1','Restricted in strenuous activity but able to do light or sedentary work.'],
+ ['Walks to the shops and cares for himself, but cannot work; up most of the day','2','Ambulatory and self-caring, unable to work, up more than 50% of waking hours.'],
+ ['Can wash and dress with effort, but spends most of the day in a chair or bed','3','Limited self-care; confined to bed or chair more than 50% of waking hours.'],
+ ['Bed-bound, needing help with eating and washing','4','Completely disabled; no self-care.'],
+ ['Retired; gardens daily and plays golf without difficulty','0','Normal activity without restriction.'],
+ ['Manages light housework but becomes breathless climbing stairs quickly','1','Strenuous activity limited; light activity fine.'],
+ ['Lives alone and copes with personal care; naps for a few hours each afternoon but is otherwise up','2','Up more than half the day, self-caring, not working.'],
+ ['Needs a carer to help with showering and is in bed most of the day','3','In bed or chair for most of the day with limited self-care.']];
+const STQ=[
+ ['What does "TX" mean?',['The primary tumour cannot be assessed','No evidence of primary tumour','Tumour treated with radiotherapy','Transitional cell tumour'],'T0 means there is no evidence of a primary tumour.'],
+ ['Tumour grade describes…',['How abnormal the cells look under the microscope','How far the cancer has spread','How fit the patient is','How large the tumour is'],'Grade is biology; stage is extent.'],
+ ['Which organisations maintain the TNM system?',['AJCC and UICC','WHO and FDA','NCCN and ASCO','FIGO and IARC'],'The American Joint Committee on Cancer and the Union for International Cancer Control publish TNM together.'],
+ ['For most solid tumours, distant metastasis (M1) means…',['Stage IV','Stage II','Stage 0','It depends only on T'],'M1 places most solid tumours in stage IV whatever the T and N.'],
+ ['Lymphomas are usually staged with…',['The Lugano classification (modified Ann Arbor)','TNM','FIGO','Gleason'],'Stages I–IV by node regions and sides of the diaphragm.'],
+ ['B symptoms in lymphoma are…',['Fevers over 38 °C, drenching night sweats, and losing over 10% of body weight in 6 months','Bone pain, bleeding and bruising','Breathlessness and cough','Itching only'],'They carry prognostic weight, notably in Hodgkin lymphoma.'],
+ ['Gynaecological cancers are commonly staged with…',['FIGO','Ann Arbor','Breslow','Dukes'],'FIGO stages for cervical, endometrial and ovarian cancer track closely with TNM.'],
+ ['After surgery reveals more disease than expected, the clinical stage…',['Stays as originally recorded; the pathological stage is recorded separately','Is overwritten by the pathological stage','Is deleted','Is averaged with the pathological stage'],'Keeping both preserves what was known at each decision point.'],
+ ['In AJCC 8th edition breast cancer, the prognostic stage adds…',['Grade, ER, PR and HER2 status','Age and sex','Ki-67 only','BRCA status'],'Biology can move a tumour up or down from its anatomic stage.'],
+ ['Multiple myeloma is staged with…',['The (Revised) International Staging System, based on albumin, β2-microglobulin, LDH and cytogenetics','TNM','Ann Arbor','FIGO'],'R-ISS groups patients into I–III.'],
+ ['Why stage a cancer?',['To estimate prognosis, choose treatment and compare outcomes','Only for billing','To decide chemotherapy doses','It is optional for solid tumours'],'A shared stage language makes trial and registry data comparable.']];
+
+/* =================== EMERGENCIES =================== */
+const ES=[
+ ['Known prostate cancer: two weeks of worsening thoracic back pain, now leg weakness and urinary retention.','Malignant spinal cord compression','Back pain is the earliest symptom; outcome depends on how well the patient can walk when treatment starts.'],
+ ['Lung cancer: face and arm swelling, distended neck and chest-wall veins, worse lying flat.','Superior vena cava syndrome','Lung cancer and lymphoma are the commonest causes.'],
+ ['Day 10 after chemotherapy: temperature 38.6 °C, ANC 0.3 ×10⁹/L, otherwise well.','Febrile neutropenia','Treat as sepsis until proven otherwise; MASCC or CISNE scores identify lower-risk patients.'],
+ ['Breast cancer with bone metastases: confusion, constipation, polyuria and a short QT interval.','Hypercalcaemia of malignancy','Most cases are driven by PTHrP or by bone destruction.'],
+ ['Burkitt lymphoma, 24 hours into treatment: falling urine output, muscle cramps, an arrhythmia.','Tumour lysis syndrome','Rapid cell breakdown releases potassium, phosphate and nucleic acids.'],
+ ['Lung cancer with a large pericardial effusion: low blood pressure, muffled heart sounds, raised JVP, pulsus paradoxus.','Cardiac tamponade','Beck\'s triad: hypotension, raised JVP and muffled heart sounds.'],
+ ['New AML with white count 150 ×10⁹/L: breathlessness, hypoxia and blurred vision.','Leukostasis','Blasts plug small vessels in the lungs and brain.'],
+ ['Gum bleeding and bruising, low fibrinogen, Auer rods and abnormal promyelocytes on the smear.','Acute promyelocytic leukaemia with DIC','Early death from bleeding is the main threat. It is very curable once treated.'],
+ ['Small-cell lung cancer: confusion, sodium 116 mmol/L, euvolaemic.','SIADH','Ectopic ADH from small-cell lung cancer is the classic cause.'],
+ ['Brain metastases: headache worst in the morning, vomiting and papilloedema.','Raised intracranial pressure','Oedema around metastases responds to dexamethasone.'],
+ ['Neutropenic patient with right lower quadrant pain, fever and diarrhoea; CT shows a thickened caecum.','Neutropenic enterocolitis','Also called typhlitis. Bowel rest and broad antibiotics with anaerobic cover; surgery if it perforates.'],
+ ['Waldenström macroglobulinaemia: headache, blurred vision and nosebleeds.','Hyperviscosity syndrome','Large IgM pentamers thicken the blood; fundoscopy shows engorged retinal veins.']];
+const EF=[
+ ['Febrile neutropenia, haemodynamically stable.',['Blood cultures, then an IV anti-pseudomonal beta-lactam (e.g. cefepime or piperacillin–tazobactam) within 60 minutes','Wait for culture results before antibiotics','G-CSF alone','Oral amoxicillin and review tomorrow'],'Every hour of delay raises mortality. Add vancomycin only for specific indications (e.g. line infection, skin infection, MRSA risk, instability).'],
+ ['Suspected spinal cord compression with new leg weakness.',['Dexamethasone now, urgent whole-spine MRI, then surgery and radiation oncology input','Plain X-ray and outpatient review','Lumbar puncture','Bed rest and analgesia, reassess next week'],'Image the whole spine, because multiple levels are common. Definitive treatment is surgery and/or radiotherapy.'],
+ ['Suspected acute promyelocytic leukaemia with bleeding.',['Start ATRA immediately, before genetic confirmation, and correct the coagulopathy','Wait for the PML-RARA result','Start heparin for DIC','Leukapheresis'],'ATRA quickly reverses the coagulopathy. Support with platelets, cryoprecipitate and fresh frozen plasma. Watch for differentiation syndrome.'],
+ ['High risk of tumour lysis in a patient with known G6PD deficiency.',['Vigorous IV hydration and allopurinol; avoid rasburicase','Rasburicase','Potassium supplements','Fluid restriction'],'Rasburicase can cause haemolysis and methaemoglobinaemia in G6PD deficiency.'],
+ ['Severe symptomatic hypercalcaemia of malignancy.',['IV normal saline, then IV zoledronic acid (calcitonin for a quick, short-lived fall)','Furosemide first, before fluids','IV calcium gluconate','Oral fluids only'],'Bisphosphonates take 2–4 days to work. Denosumab is an option in kidney failure or bisphosphonate-refractory disease.'],
+ ['Superior vena cava syndrome, stable airway, no tissue diagnosis yet.',['Get a tissue diagnosis before treatment; stent if symptoms are severe','Empirical radiotherapy before any biopsy','Steroids and discharge','Thrombolysis for everyone'],'Radiotherapy first can spoil the biopsy. Stridor or airway compromise needs urgent stenting.'],
+ ['AML with hyperleukocytosis and signs of leukostasis.',['Rapid cytoreduction (hydroxyurea and/or induction, with or without leukapheresis); avoid red-cell transfusion','Transfuse 2 units first','Wait for cytogenetics','IV diuretics'],'Transfusion raises blood viscosity further. Expect tumour lysis as counts fall.'],
+ ['Cardiac tamponade with hypotension.',['Urgent pericardiocentesis, with IV fluids while it is arranged','IV furosemide','Nitrates','Fluid restriction'],'Diuretics and vasodilators cut the preload the heart depends on.'],
+ ['SIADH with sodium 118 mmol/L and a seizure.',['Small boluses of 3% hypertonic saline, raising sodium by no more than 8–10 mmol/L in 24 hours','Correct to 135 mmol/L within a few hours','Fluid restriction only','2 litres of 0.9% saline'],'Correcting too fast risks osmotic demyelination.'],
+ ['Hyperviscosity in Waldenström macroglobulinaemia.',['Plasmapheresis','Red-cell transfusion','Diuretics','Observation'],'Plasma exchange quickly removes IgM; start disease-directed therapy as well.'],
+ ['Raised intracranial pressure from brain metastases.',['Dexamethasone, head of the bed raised, urgent imaging and neurosurgical input','Lumbar puncture to relieve pressure','Large fluid boluses','Opioids and observe'],'Lumbar puncture risks herniation when a mass causes raised pressure.'],
+ ['Anaphylaxis (hypotension, stridor) during a carboplatin infusion.',['Stop the infusion and give IM adrenaline 0.5 mg (1 mg/mL) into the thigh','Slow the infusion and continue','Oral antihistamine only','IV steroids only'],'Adrenaline first; antihistamines and steroids are add-ons. Platinum allergy often appears after several cycles.']];
+const EL=[
+ ['K 6.4 mmol/L, phosphate 2.4 mmol/L, uric acid 13 mg/dL, low calcium, creatinine rising','Tumour lysis syndrome','Day 2 of induction for Burkitt lymphoma. Calcium falls because phosphate binds it.'],
+ ['Phosphate and uric acid rising, calcium falling','Tumour lysis syndrome','Hours after the first venetoclax dose escalation in CLL. Dose ramp-up and monitoring are built into venetoclax prescribing for this reason.'],
+ ['Corrected calcium 3.5 mmol/L (14 mg/dL), PTH suppressed, PTHrP raised','Hypercalcaemia of malignancy','Squamous cell lung cancer. This is humoral hypercalcaemia, driven by PTHrP.'],
+ ['Calcium high, PTH low, 1,25-dihydroxyvitamin D high','Hypercalcaemia of malignancy','Hodgkin lymphoma. The tumour makes calcitriol.'],
+ ['Sodium 118 mmol/L, low serum osmolality, urine osmolality 600 mOsm/kg, urine sodium 50 mmol/L, euvolaemic','SIADH','Small-cell lung cancer. Rule out hypothyroidism, adrenal insufficiency and diuretics before diagnosing SIADH.'],
+ ['Platelets 22 ×10⁹/L, fibrinogen 0.8 g/L, prolonged PT, very high D-dimer','DIC','Abnormal promyelocytes on the smear. Think APL and start ATRA.'],
+ ['White count 210 ×10⁹/L, mostly blasts; hypoxia and confusion','Leukostasis','New acute myeloid leukaemia. Note that potassium and oxygen can read falsely abnormal in samples with extreme white counts.'],
+ ['IgM paraprotein 60 g/L, high serum viscosity','Hyperviscosity syndrome','Waldenström macroglobulinaemia with headache and nosebleeds. Plasmapheresis is the urgent treatment.'],
+ ['Rising creatinine with high potassium and phosphate, 48 hours after starting therapy for bulky lymphoma','Tumour lysis syndrome','Bulky lymphoma. Acute kidney injury follows from uric acid and calcium phosphate crystals.']];
+const pooled=(arr)=>()=>{const all=[...new Set(arr.map(x=>x[1]))];return arr.map(x=>[x[0],[x[1],...shuffle(all.filter(y=>y!==x[1])).slice(0,3)],x[2]])};
+
 /* ---------- boot ---------- */
 function start(d){if(d&&d.P){Object.assign(P,d.P);pt=d.pt||pt;lv=d.lv|0}
   showBest();renderLevels();renderPT();mmNew();ffStart();
@@ -706,6 +1072,19 @@ function start(d){if(d&&d.P){Object.assign(P,d.P);pt=d.pt||pt;lv=d.lv|0}
   bucket('nccn-categories',{n:8,choices:['1','2A','2B','3'],items:NC});
   bucket('nccn-preference',{n:8,choices:['Preferred','Other recommended','Useful in certain circumstances'],items:NP});
   mcq('nccn-navigator',{n:10,time:20,build:()=>NQ});
+  mcq('tt-biomarker',{n:10,time:20,build:pooled(TG)});
+  bucket('tt-names',{n:10,choices:['Monoclonal antibody','Kinase inhibitor','PARP inhibitor','CDK4/6 inhibitor','Proteasome inhibitor','Antibody–drug conjugate','Bispecific antibody'],items:TN.map(x=>({t:x[0],ok:[x[1]],why:x[2]}))});
+  mcq('tt-tox',{n:10,time:20,build:pooled(TT)});
+  bucket('io-targets',{n:10,choices:['PD-1','PD-L1','CTLA-4','LAG-3','CD19','BCMA','DLL3','CD20'],items:IT.map(x=>({t:x[0],sub:x[2],ok:[x[1]],why:ITW[x[1]]}))});
+  mcq('io-irae',{n:10,time:25,build:()=>IR});
+  mcq('io-quickfire',{n:10,time:15,build:()=>IQ});
+  bucket('st-tnm',{n:10,choices:['T','N','M','None'],items:STT.map(x=>({t:x[0],ok:[x[1]],why:x[2]}))});
+  bucket('st-prefix',{n:8,choices:['c','p','yc','yp','r','a'],items:STP.map(x=>({t:x[0],ok:[x[1]],why:x[2]}))});
+  bucket('st-ecog',{n:8,choices:['0','1','2','3','4'],items:STE.map(x=>({t:x[0],ok:[x[1]],why:'ECOG '+x[1]+': '+x[2]}))});
+  mcq('st-quickfire',{n:10,time:15,build:()=>STQ});
+  mcq('em-spot',{n:10,time:15,build:pooled(ES)});
+  mcq('em-first',{n:10,time:25,build:()=>EF});
+  bucket('em-labs',{n:8,choices:['Tumour lysis syndrome','Hypercalcaemia of malignancy','SIADH','DIC','Leukostasis','Hyperviscosity syndrome'],items:EL.map(x=>({t:x[0],sub:x[2].split('. ')[0]+'.',ok:[x[1]],why:x[2]}))});
   route()}
 window.claude?.hot?.snapshot?.(()=>({lv,pt,P}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
