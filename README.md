@@ -4,7 +4,7 @@
 
 Interactive, game-based teaching modules on how cancer is treated, built for trainees, students and anyone learning clinical oncology. Each module opens with a short primer and is followed by quick games that give feedback on every answer.
 
-**Live site:** https://shawlab-moffitt.github.io/oncotreatment-education/
+**Live site:** https://shawlab-moffitt.github.io/OncotreatmentEdu/
 
 ![Radiation therapy module](assets/radiation.png)
 
